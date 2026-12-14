@@ -1,1 +1,839 @@
-# One-in-One-Out
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One In, One Out</title>
+<meta name="claude:search" content="Sistem prototaip dasar One In, One Out untuk audit dan penyelarasan beban tugas guru sekolah. Setiap peranan AJK baharu disaring melalui tiga kriteria (keperluan, kebolehlaksanaan, impak), dan guru yang sudah penuh mesti melepaskan satu peranan yang dimansuhkan, digabungkan atau diselaraskan semula. Ada dapatan soal selidik kajian, papan pemuka beban guru dan bakal guru, cadangan calon giliran, rekod refleksi mingguan, audit berkala, profil kemahiran insaniah dan rekod keputusan, dengan ilustrasi kartun 3D dan warna kuning sekolah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171d);--ink:light-dark(#1b1f2a,#eef0f5);--muted:light-dark(#5b6170,#a7adbb);--sun:light-dark(#ffcf3f,#3b300b);--sunink:light-dark(#1b1f2a,#fff1c2);--soft:light-dark(#fff6d6,#23262f);--card:light-dark(#ffffff,#1c1f27);--line:light-dark(#ebe5d3,#30343f);--cob:light-dark(#2a4bd7,#8aa2ff);--cobsoft:light-dark(#e8edff,#232b4d);--coral:light-dark(#e8553f,#ff8a76);--coralsoft:light-dark(#ffe9e4,#3d2420);--amber:light-dark(#a86a00,#ffc65c);--ambersoft:light-dark(#fff1cf,#3a2f12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Outfit,sans-serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--muted);max-width:62ch;margin:8px 0 24px}
+button,.btn{font:600 15px Outfit,sans-serif;border:0;border-radius:12px;min-height:44px;padding:10px 16px;cursor:pointer;background:var(--cob);color:#fff}
+button.ghost{background:var(--cobsoft);color:var(--cob)}button.warn{background:var(--coralsoft);color:var(--coral)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+select,input,textarea{font:16px Outfit,sans-serif;width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+.ok{background:var(--cobsoft);color:var(--cob)}.full{background:var(--ambersoft);color:var(--amber)}.over{background:var(--coralsoft);color:var(--coral)}.done{background:var(--soft);color:var(--muted)}
+.av{border-radius:50%;flex:none;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+ <radialGradient id="aSkin" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffe2c6"/><stop offset=".55" stop-color="#eab38a"/><stop offset="1" stop-color="#b8754c"/></radialGradient>
+ <radialGradient id="aHair" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#5e4a39"/><stop offset=".6" stop-color="#2b2118"/><stop offset="1" stop-color="#120c08"/></radialGradient>
+ <radialGradient id="aGloss" cx=".3" cy=".22" r=".95"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient>
+ <radialGradient id="aBg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fffbea"/><stop offset="1" stop-color="#ffd24d"/></radialGradient>
+</defs></svg>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--sun);color:var(--sunink);border-bottom:2px solid light-dark(#1b1f2a,#5a4a14)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px 'Baloo 2',sans-serif;white-space:nowrap;color:inherit;text-decoration:none}
+.links{display:flex;gap:4px;overflow-x:auto;flex:1 1 0;scrollbar-width:none}.links a:first-child{margin-left:auto}
+.links a{flex:none;color:inherit;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px}
+.links a:hover{background:light-dark(#ffffff80,#ffffff14)}
+@media(max-width:760px){.logo span{display:none}}
+</style>
+<nav><div class="wrap">
+ <a class="logo" href="#utama"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="17" fill="#000" opacity=".25"/><circle cx="20" cy="19" r="17" fill="#1b1f2a"/><circle cx="20" cy="19" r="17" fill="url(#aGloss)"/><path d="M11 15h15l-4-4M29 23H14l4 4" stroke="#a87600" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1.5)"/><path d="M11 15h15l-4-4M29 23H14l4 4" stroke="#ffcf3f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One In, One Out</span></a>
+ <div class="links">
+  <a href="#asas">Asas inovasi</a><a href="#pemuka">Papan pemuka</a><a href="#agihan">Agihan AJK</a><a href="#program">Program</a><a href="#refleksi">Refleksi</a><a href="#audit">Audit</a><a href="#profil">Profil guru</a><a href="#rekod">Rekod</a><a href="#panduan">Panduan</a>
+ </div>
+</div></nav>
+
+<style>
+.hero{background:var(--sun);color:var(--sunink);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(38px,6vw,64px);margin-bottom:16px}
+.hero p{font-size:18px;max-width:46ch;margin:0 0 22px}
+.hero .txt{padding-bottom:clamp(32px,5vw,64px)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero .cta a{text-decoration:none;display:inline-flex;align-items:center}
+.hero .cta .alt{background:transparent;color:var(--sunink);border:2px solid var(--sunink)}
+.hero svg.scene{width:100%;height:auto;display:block}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:0}}
+</style>
+<header class="band hero" id="utama"><div class="wrap">
+ <div class="txt">
+  <h1>Satu peranan masuk, satu peranan keluar</h1>
+  <p>Mekanisme audit dan penyelarasan beban tugas di peringkat sekolah. Setiap peranan AJK baharu mesti lulus saringan, dan bagi setiap peranan yang masuk, satu peranan sedia ada dimansuhkan, digabungkan atau diselaraskan semula. Jumlah beban guru kekal munasabah, dan giliran peranan membuka peluang mengasah kemahiran insaniah baharu.</p>
+  <div class="cta"><a class="btn" href="#agihan">Agih peranan AJK</a><a class="btn alt" href="#pemuka">Lihat beban guru</a></div>
+ </div>
+ <svg class="scene" viewBox="0 0 600 430" role="img" aria-label="Ilustrasi 3D pentas majlis persaraan: seorang guru menyerahkan kad AJK Teknikal kepada rakan, dengan anak panah masuk dan keluar">
+  <defs>
+   <linearGradient id="hWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e1"/><stop offset="1" stop-color="#ffd977"/></linearGradient>
+   <linearGradient id="hFold" x1="0" x2="26" gradientUnits="userSpaceOnUse" spreadMethod="reflect"><stop offset="0" stop-color="#132a96"/><stop offset=".6" stop-color="#3559ea"/><stop offset="1" stop-color="#7390ff"/></linearGradient>
+   <linearGradient id="hVal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4466f5"/><stop offset="1" stop-color="#1a33a8"/></linearGradient>
+   <linearGradient id="hFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b06a"/><stop offset="1" stop-color="#c47a36"/></linearGradient>
+   <linearGradient id="hEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a5522"/><stop offset="1" stop-color="#6b3812"/></linearGradient>
+   <linearGradient id="hSpotL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+   <radialGradient id="hShadow"><stop offset="0" stop-color="#5a2f0c" stop-opacity=".55"/><stop offset="1" stop-color="#5a2f0c" stop-opacity="0"/></radialGradient>
+   <linearGradient id="hGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#f0a500"/></linearGradient>
+   <linearGradient id="hRib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e8f2"/></linearGradient>
+   <radialGradient id="hCone" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7c8398"/><stop offset=".6" stop-color="#2f3442"/><stop offset="1" stop-color="#0f1218"/></radialGradient>
+   <filter id="hDrop" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="5" dy="8" stdDeviation="5" flood-color="#5a3510" flood-opacity=".32"/></filter>
+  </defs>
+  <rect x="20" y="20" width="560" height="380" rx="26" fill="url(#hWall)"/>
+  <path d="M300 20L160 300h280z" fill="url(#hSpotL)" opacity=".55"/>
+  <path d="M60 290h480l40 90H20z" fill="url(#hFloor)"/>
+  <g stroke="#b56d2c" stroke-width="2" opacity=".55"><path d="M120 290L90 380M180 290L160 380M240 290L230 380M300 290v90M360 290l10 90M420 290l20 90M480 290l30 90"/></g>
+  <path d="M60 290h480" stroke="#ffd59c" stroke-width="3"/>
+  <path d="M20 380h560v6q0 26-26 26H46q-26 0-26-26z" fill="url(#hEdge)"/><path d="M20 381h560" stroke="#e7a764" stroke-width="2"/>
+  <ellipse cx="300" cy="300" rx="150" ry="16" fill="#fff" opacity=".35"/>
+  <path d="M20 46q0-26 26-26h72q-8 140 12 282q-40-26-72 2q-20-12-38 0z" fill="url(#hFold)"/>
+  <path d="M20 46q0-26 26-26h72q-8 140 12 282q-40-26-72 2q-20-12-38 0z" fill="url(#aGloss)" opacity=".7"/>
+  <path d="M580 46q0-26-26-26h-72q8 140-12 282q40-26 72 2q20-12 38 0z" fill="url(#hFold)"/>
+  <path d="M580 46q0-26-26-26h-72q8 140-12 282q40-26 72 2q20-12 38 0z" fill="url(#aGloss)" opacity=".7"/>
+  <ellipse cx="104" cy="228" rx="16" ry="9" fill="url(#hGold)"/><ellipse cx="496" cy="228" rx="16" ry="9" fill="url(#hGold)"/>
+  <path d="M30 20h540v18q-22 22-45 0q-22 22-45 0q-22 22-45 0q-22 22-45 0q-22 22-45 0q-22 22-45 0q-22 22-45 0q-22 22-45 0q-22 22-45 0q-22 22-45 0q-22 22-45 0q-22 22-45 0q-12 12-45 0z" fill="url(#hVal)"/>
+  <g filter="url(#hDrop)">
+   <path d="M108 48h40v40h-40l12-20z" fill="#c4cadb"/><path d="M492 48h-40v40h40l-12-20z" fill="#c4cadb"/>
+   <path d="M140 84l12 8V78zM460 84l-12 8V78z" fill="#8e96ad"/>
+   <rect x="140" y="36" width="320" height="48" rx="10" fill="url(#hRib)"/>
+   <text x="300" y="70" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="26" fill="#1b1f2a">MAJLIS PERSARAAN</text>
+   <rect x="250" y="76" width="100" height="4" rx="2" fill="url(#hGold)"/>
+  </g>
+  <ellipse cx="152" cy="304" rx="40" ry="9" fill="url(#hShadow)"/>
+  <g filter="url(#hDrop)">
+   <path d="M124 212l14-9h46l-14 9z" fill="#69708a"/><path d="M170 212l14-9v94l-14 9z" fill="#141821"/>
+   <rect x="124" y="212" width="46" height="94" rx="5" fill="#2a2f3d"/><rect x="124" y="212" width="46" height="94" rx="5" fill="url(#aGloss)"/>
+   <circle cx="147" cy="238" r="12" fill="url(#hCone)"/><circle cx="147" cy="280" r="17" fill="url(#hCone)"/><circle cx="147" cy="280" r="6" fill="#0b0d12"/>
+  </g>
+  <ellipse cx="472" cy="304" rx="26" ry="6" fill="url(#hShadow)"/>
+  <rect x="469" y="214" width="6" height="88" rx="3" fill="#2a2f3d"/><ellipse cx="472" cy="302" rx="20" ry="5" fill="#1b1f2a"/>
+  <rect x="462" y="190" width="20" height="30" rx="10" fill="url(#hCone)"/><rect x="462" y="190" width="20" height="30" rx="10" fill="url(#aGloss)"/>
+  <ellipse cx="216" cy="322" rx="58" ry="11" fill="url(#hShadow)"/><ellipse cx="400" cy="322" rx="58" ry="11" fill="url(#hShadow)"/>
+  <g filter="url(#hDrop)">
+   <rect x="196" y="252" width="18" height="66" rx="9" fill="#2a2f3d"/><rect x="218" y="252" width="18" height="66" rx="9" fill="#2a2f3d"/>
+   <rect x="196" y="252" width="40" height="66" rx="9" fill="url(#aGloss)" opacity=".6"/>
+   <ellipse cx="203" cy="319" rx="14" ry="7" fill="#12151c"/><ellipse cx="232" cy="319" rx="14" ry="7" fill="#12151c"/><ellipse cx="199" cy="316" rx="5" ry="2" fill="#fff" opacity=".3"/>
+   <path d="M188 214q-12 26-3 50" stroke="#1f3cc0" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="186" cy="268" r="8.5" fill="url(#aSkin)"/>
+   <path d="M180 270q-3-76 36-80q38 4 36 80q-36 12-72 0z" fill="#2a4bd7"/><path d="M180 270q-3-76 36-80q38 4 36 80q-36 12-72 0z" fill="url(#aGloss)"/>
+   <path d="M204 192l12 20 12-20z" fill="#fff"/><path d="M205 194q11 40 22 0" stroke="url(#hGold)" stroke-width="3" fill="none"/><rect x="209" y="226" width="14" height="18" rx="3" fill="#fff"/><rect x="209" y="226" width="14" height="5" rx="2" fill="#f0a500"/>
+   <path d="M242 210q12 8 22 4" stroke="#2a4bd7" stroke-width="17" stroke-linecap="round" fill="none"/><path d="M242 205q12 7 22 4" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".3"/>
+   <rect x="208" y="174" width="16" height="20" rx="6" fill="#c8875e"/>
+   <circle cx="181" cy="152" r="8" fill="url(#aSkin)"/><circle cx="251" cy="152" r="8" fill="url(#aSkin)"/>
+   <circle cx="216" cy="150" r="35" fill="url(#aSkin)"/>
+   <path d="M181 148q-2-40 35-41q39 1 36 41q-9-20-36-21q-26 1-35 21z" fill="url(#aHair)"/><path d="M196 120q14-8 32-4" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".25"/>
+   <path d="M197 139q6-4 12 0M222 139q6-4 12 0" stroke="#3a2a1e" stroke-width="3" stroke-linecap="round" fill="none"/>
+   <ellipse cx="203" cy="153" rx="6" ry="7" fill="#fff"/><ellipse cx="228" cy="153" rx="6" ry="7" fill="#fff"/>
+   <circle cx="204" cy="155" r="3.8" fill="#1b1f2a"/><circle cx="229" cy="155" r="3.8" fill="#1b1f2a"/><circle cx="205.5" cy="153" r="1.3" fill="#fff"/><circle cx="230.5" cy="153" r="1.3" fill="#fff"/>
+   <ellipse cx="194" cy="168" rx="6" ry="3.5" fill="#ff8f80" opacity=".45"/><ellipse cx="238" cy="168" rx="6" ry="3.5" fill="#ff8f80" opacity=".45"/>
+   <path d="M205 170q11 10 22 0" stroke="#7a3b2a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#hDrop)">
+   <rect x="372" y="262" width="56" height="58" rx="12" fill="#8a2f22"/><rect x="372" y="262" width="56" height="58" rx="12" fill="url(#aGloss)"/>
+   <ellipse cx="386" cy="321" rx="13" ry="6" fill="#12151c"/><ellipse cx="414" cy="321" rx="13" ry="6" fill="#12151c"/>
+   <path d="M434 212q12 28 2 52" stroke="#b63a28" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="435" cy="268" r="8.5" fill="url(#aSkin)"/>
+   <path d="M362 272q-3-78 38-82q41 4 38 82q-38 12-76 0z" fill="#e8553f"/><path d="M362 272q-3-78 38-82q41 4 38 82q-38 12-76 0z" fill="url(#aGloss)"/>
+   <path d="M358 168q-2-58 42-58q44 0 42 58q4 36-22 44h-40q-26-8-22-44z" fill="#e8553f"/><path d="M358 168q-2-58 42-58q44 0 42 58q4 36-22 44h-40q-26-8-22-44z" fill="url(#aGloss)"/>
+   <circle cx="400" cy="157" r="26" fill="url(#aSkin)"/>
+   <path d="M373 152q2-29 27-30q25 1 27 30" stroke="#ffb2a3" stroke-width="3" fill="none" opacity=".7"/>
+   <ellipse cx="390" cy="159" rx="5" ry="6" fill="#fff"/><ellipse cx="410" cy="159" rx="5" ry="6" fill="#fff"/>
+   <circle cx="391" cy="161" r="3.3" fill="#1b1f2a"/><circle cx="411" cy="161" r="3.3" fill="#1b1f2a"/><circle cx="392.3" cy="159.3" r="1.1" fill="#fff"/><circle cx="412.3" cy="159.3" r="1.1" fill="#fff"/>
+   <ellipse cx="383" cy="171" rx="5" ry="3" fill="#ff8f80" opacity=".5"/><ellipse cx="417" cy="171" rx="5" ry="3" fill="#ff8f80" opacity=".5"/>
+   <path d="M392 172q8 7 16 0" stroke="#7a3b2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <path d="M370 214q-14 4-28 -6" stroke="#e8553f" stroke-width="17" stroke-linecap="round" fill="none"/><path d="M370 209q-14 4-28 -6" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".3"/>
+  </g>
+  <g filter="url(#hDrop)" transform="rotate(-9 300 206)">
+   <rect x="262" y="183" width="80" height="54" rx="9" fill="#b9c0d3"/>
+   <rect x="258" y="178" width="80" height="54" rx="9" fill="#fff"/>
+   <path d="M258 187q0-9 9-9h62q9 0 9 9v6h-80z" fill="url(#hGold)"/>
+   <text x="298" y="213" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="16" fill="#1b1f2a">AJK</text>
+   <text x="298" y="227" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="700" font-size="12" fill="#1b1f2a">Teknikal</text>
+   <path d="M262 182l30 0-26 46h-4q-4 0-4-4z" fill="#fff" opacity=".35"/>
+  </g>
+  <circle cx="264" cy="214" r="9" fill="url(#aSkin)"/><circle cx="340" cy="204" r="9" fill="url(#aSkin)"/>
+  <path d="M254 124q50-50 104 -2" stroke="#1b1f2a" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M256 121q50-49 100-2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".35"/>
+  <path d="M346 112l18 16-24 4z" fill="#1b1f2a"/>
+  <path d="M352 140q-46 28-94 2" stroke="#e8553f" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="0 14"/>
+  <g filter="url(#hDrop)">
+   <rect x="268" y="91" width="64" height="26" rx="13" fill="#000"/><rect x="268" y="88" width="64" height="26" rx="13" fill="#1b1f2a"/>
+   <text x="300" y="106" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="12" fill="#ffcf3f">1 masuk</text>
+  </g>
+  <g font-family="Outfit,sans-serif" font-weight="700" font-size="13" text-anchor="middle">
+   <rect x="150" y="340" width="132" height="30" rx="15" fill="#b9c0d3"/><rect x="150" y="336" width="132" height="30" rx="15" fill="#fff"/><text x="216" y="356" fill="#1b1f2a">Peranan dilepas</text>
+   <rect x="328" y="340" width="132" height="30" rx="15" fill="#000"/><rect x="328" y="336" width="132" height="30" rx="15" fill="#1b1f2a"/><text x="394" y="356" fill="#ffcf3f">Kemahiran baharu</text>
+  </g>
+ </svg>
+</div></header>
+
+<style>
+.asas{background:var(--bg)}
+.ahero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:6px 0 26px}
+.abig{border-radius:22px;padding:22px 24px;background:var(--sun);color:var(--sunink)}
+.abig b{display:block;font:800 clamp(46px,7vw,72px)/1 'Baloo 2',sans-serif}
+.abig span{display:block;font-size:16px;margin-top:6px;max-width:40ch}
+.acols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-bottom:26px}
+.alist{display:grid;gap:8px;margin-top:12px}
+.aitem{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--soft)}
+.aitem b{font:800 26px/1 'Baloo 2',sans-serif;color:var(--cob)}.aitem.c b{color:var(--coral)}
+.aitem small{display:block;color:var(--muted);font-size:13px;font-weight:700}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:26px}
+.vs .panel h3{font-size:19px;margin-bottom:6px}.vs .panel p{margin:0;color:var(--muted)}
+.vs .good{outline:3px solid var(--cob);outline-offset:-3px}
+.kri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 18px}
+.kri .panel i{font:800 30px/1 'Baloo 2',sans-serif;font-style:normal;color:var(--cob);display:block;margin-bottom:6px}
+.kri .panel b{display:block;font-size:18px;margin-bottom:4px}.kri .panel span{color:var(--muted);font-size:15px}
+.origin{font-size:15px;color:var(--muted);max-width:80ch}
+@media(max-width:820px){.ahero,.acols,.vs,.kri{grid-template-columns:1fr}}
+</style>
+<section class="band asas" id="asas"><div class="wrap">
+ <h2>Mengapa One In, One Out?</h2>
+ <p class="lead">Inovasi ini dipilih berdasarkan dapatan soal selidik kajian kami. Ia menyasarkan punca beban tugas yang lahir daripada cara tugasan diagihkan oleh organisasi, bukan daripada kelemahan pengurusan diri guru.</p>
+ <div class="ahero">
+  <div class="abig"><b>3.77</b><span>Min penerimaan (D4), tertinggi antara empat inovasi yang dinilai oleh responden.</span></div>
+  <div class="abig" style="background:var(--ink);color:var(--bg)"><b style="color:var(--sun)">76.7%</b><span>responden sangat bersetuju bahawa dasar ini wajar diamalkan oleh pentadbir sekolah.</span></div>
+ </div>
+ <div class="acols">
+  <div class="panel"><h3>Faktor penyumbang yang disasarkan</h3>
+   <div class="alist">
+    <div class="aitem"><b>3.50</b><div>Tugasan bukan pengajaran<small>Item B2 · faktor paling dominan</small></div></div>
+    <div class="aitem"><b>3.33</b><div>Arahan tugasan ad-hoc<small>Item B3</small></div></div>
+    <div class="aitem"><b>3.32</b><div>Kekurangan penyelarasan tugasan di peringkat sekolah<small>Item B5</small></div></div>
+   </div></div>
+  <div class="panel"><h3>Implikasi yang ditangani</h3>
+   <div class="alist">
+    <div class="aitem c"><b>3.47</b><div>Tekanan menyiapkan pelbagai tugasan dalam tempoh singkat<small>Item C4 · implikasi paling ketara</small></div></div>
+    <div class="aitem c"><b>3.40</b><div>Refleksi selepas PdP yang tergesa-gesa dan deskriptif<small>Item C5</small></div></div>
+    <div class="aitem c"><b style="font-size:20px">C1–C3</b><div>Ruang merancang strategi pedagogi berpusatkan murid, menyediakan BBM dan melaksanakan PBD<small>Item C1, C2, C3</small></div></div>
+   </div></div>
+ </div>
+ <div class="vs">
+  <div class="panel"><h3>Inovasi peringkat individu</h3><p>Perancang tugas digital dan jurnal refleksi membantu guru menyesuaikan diri dengan beban sedia ada, tetapi tidak mengurangkan jumlah tugasan yang perlu dipikul.</p></div>
+  <div class="panel good"><h3 style="color:var(--cob)">One In, One Out</h3><p>Bertindak pada punca masalah dengan memastikan jumlah keseluruhan tugasan guru tidak terus bertambah, jadi kesannya lebih berpanjangan untuk guru dan bakal guru.</p></div>
+ </div>
+ <h3>Saringan tiga kriteria sebelum tugasan baharu diagihkan</h3>
+ <div class="kri">
+  <div class="panel"><i>1</i><b>Keperluan</b><span>Adakah tugasan ini benar-benar perlu dan tidak bertindih dengan tugasan sedia ada?</span></div>
+  <div class="panel"><i>2</i><b>Kebolehlaksanaan</b><span>Bolehkah tugasan ini disiapkan dalam masa bekerja tanpa menjejaskan persediaan PdP?</span></div>
+  <div class="panel"><i>3</i><b>Impak</b><span>Adakah tugasan ini menyumbang secara langsung kepada kemenjadian murid?</span></div>
+ </div>
+ <p class="origin">Tugasan yang gagal saringan wajar ditolak, ditangguhkan atau digabungkan dengan tugasan lain. Asal konsep: kerajaan United Kingdom menguatkuasakan peraturan <i>One In, One Out</i> mulai 1 Januari 2011 untuk mengawal beban peraturan, dan OECD meninjau pendekatan <i>one-in, x-out</i> di beberapa negara anggotanya (Trnka &amp; Thuerer, 2019). Inovasi ini menyesuaikan prinsip yang sama kepada tugasan guru di sekolah.</p>
+ <p style="color:var(--muted);font-size:14px;margin:10px 0 0">Min dan peratusan di atas ialah dapatan soal selidik kajian ini. Item B merujuk faktor penyumbang beban tugas, item C merujuk implikasi, dan item D merujuk penerimaan inovasi.</p>
+</div></section>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:6px 0 30px}
+.fig{border-top:3px solid var(--ink);padding-top:10px}.fig b{display:block;font:800 clamp(34px,5vw,50px)/1 'Baloo 2',sans-serif}.fig span{color:var(--muted);font-size:14px}
+.fig.hot b{color:var(--coral)}
+.loadhead{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.limbox{display:flex;align-items:center;gap:10px}.limbox input{width:84px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:44px minmax(110px,190px) minmax(0,1fr) 172px;gap:12px;align-items:center;padding:8px 10px;border-radius:14px;background:var(--soft)}
+.row .chip{justify-self:end}.row .nm b{display:block;line-height:1.2}.row .nm small{color:var(--muted)}
+.track{position:relative;height:16px;border-radius:99px;background:var(--card)}
+.fill{height:100%;border-radius:99px;background:var(--cob)}.fill.full{background:var(--amber)}.fill.over{background:var(--coral)}
+.limline{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--ink);border-radius:2px}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:40px minmax(0,1fr) auto}.row .track{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band" id="pemuka"><div class="wrap">
+ <h2>Beban AJK setiap guru</h2>
+ <p class="lead">Inventori peranan aktif bagi program yang belum selesai (peringkat 1). Garisan hitam ialah had beban; guru yang mencapainya mesti melepaskan satu peranan sebelum menerima peranan baharu. Bakal guru mempunyai had tersendiri supaya tempoh latihan digunakan untuk RPH, PdP dan refleksi.</p>
+ <div class="figs" id="figs"></div>
+ <div class="loadhead">
+  <h3>Taburan beban</h3>
+  <div style="display:flex;flex-wrap:wrap;gap:16px">
+   <div class="limbox"><label for="lim" style="margin:0">Had guru</label><input id="lim" type="number" min="1" max="8" inputmode="numeric"></div>
+   <div class="limbox"><label for="limBG" style="margin:0">Had bakal guru</label><input id="limBG" type="number" min="1" max="4" inputmode="numeric"></div>
+  </div>
+ </div>
+ <div class="rows" id="loads"></div>
+ <p style="color:var(--muted);font-size:14px;margin-top:14px">Nama guru, program dan agihan di laman ini ialah data contoh untuk demonstrasi.</p>
+</div></section>
+
+<style>
+.agihan{background:var(--soft)}
+.agrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.fld{margin-bottom:16px}
+.note{border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.note.info{background:var(--cobsoft)}.note.warn{background:var(--ambersoft)}.note.bad{background:var(--coralsoft)}
+.rel{border:2px solid var(--coral);border-radius:16px;padding:16px;margin-bottom:16px}
+.scr{border:2px solid var(--cob);border-radius:16px;padding:12px 16px 16px;margin:0 0 16px;display:grid;gap:8px}
+.scr legend{font:800 17px 'Baloo 2',sans-serif;color:var(--cob);padding:0 6px}
+.scr[hidden]{display:none}
+.rel h3{font-size:19px;margin-bottom:6px;color:var(--coral)}
+.acts{display:grid;gap:8px;margin-top:12px}
+.act{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:400}
+.act:has(input:checked){border-color:var(--cob);background:var(--cobsoft)}.act input{width:20px;min-height:20px;margin-top:3px;accent-color:var(--cob)}
+.act b{display:block}.act small{color:var(--muted)}
+#msg{margin-top:14px;display:none}
+.sug{display:grid;gap:10px;margin-top:12px}
+.cand{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--soft)}
+.cand b{display:block;line-height:1.25}.cand small{display:block;color:var(--muted);font-size:13px}
+.cand .why{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px}.cand .why .chip{white-space:normal}
+.rank{font:800 15px 'Baloo 2',sans-serif;color:var(--muted)}
+@media(max-width:860px){.agrid{grid-template-columns:1fr}}
+@media(max-width:520px){.f2{grid-template-columns:1fr}.cand{grid-template-columns:40px minmax(0,1fr)}.cand button{grid-column:1/-1}}
+</style>
+<section class="band agihan" id="agihan"><div class="wrap">
+ <h2>Agih peranan AJK</h2>
+ <p class="lead">Pilih program, peranan dan guru. Sistem menyemak had beban, mengesan peranan yang berulang, dan mencadangkan calon yang paling wajar untuk giliran.</p>
+ <div class="agrid">
+  <form class="panel" id="form" novalidate>
+   <div class="f2">
+    <div class="fld"><label for="fProg">Program</label><select id="fProg"></select></div>
+    <div class="fld"><label for="fRole">Peranan AJK</label><select id="fRole"></select></div>
+   </div>
+   <div class="fld"><label for="fTeach">Guru yang dilantik</label><select id="fTeach"></select></div>
+   <div id="notes"></div>
+   <fieldset class="scr" id="scr">
+    <legend>Saringan peranan baharu (peringkat 2)</legend>
+    <p style="margin:0 0 8px;color:var(--muted);font-size:14px">Peranan ini belum wujud dalam program tersebut. Tandakan kriteria yang dipenuhi.</p>
+    <label class="act"><input type="checkbox" id="k1"><span><b>Keperluan</b><small>Benar-benar perlu dan tidak bertindih dengan tugasan sedia ada.</small></span></label>
+    <label class="act"><input type="checkbox" id="k2"><span><b>Kebolehlaksanaan</b><small>Boleh disiapkan dalam masa bekerja tanpa menjejaskan persediaan PdP.</small></span></label>
+    <label class="act"><input type="checkbox" id="k3"><span><b>Impak</b><small>Menyumbang secara langsung kepada kemenjadian murid.</small></span></label>
+    <div id="scrFail" hidden style="margin-top:10px">
+     <label for="scrAct">Keputusan bagi peranan yang gagal saringan</label>
+     <select id="scrAct"><option>Ditolak</option><option>Ditangguhkan</option><option>Digabungkan dengan tugasan lain</option></select>
+    </div>
+   </fieldset>
+   <div class="rel" id="rel" hidden>
+    <h3>Satu masuk, satu keluar</h3>
+    <p style="margin:0" id="relText"></p>
+    <div class="fld" style="margin:12px 0 0"><label for="relA">Peranan yang dilepaskan</label><select id="relA"></select></div>
+    <div class="acts">
+     <label class="act"><input type="radio" name="act" value="Selaraskan" checked><span><b>Selaraskan semula</b><small id="serahTo">Diserahkan kepada guru yang paling rendah bebannya.</small></span></label>
+     <label class="act"><input type="radio" name="act" value="Gabungkan"><span><b>Gabungkan</b><small>Tugasnya disatukan dengan peranan lain yang bertindih fungsi dalam program yang sama.</small></span></label>
+     <label class="act"><input type="radio" name="act" value="Mansuhkan"><span><b>Mansuhkan</b><small>Peranan ini kurang relevan atau tidak memberi nilai tambah yang signifikan kepada PdP.</small></span></label>
+    </div>
+   </div>
+   <div class="fld"><label for="fNote">Catatan (pilihan)</label><input id="fNote" maxlength="140" placeholder="Contoh: dipersetujui dalam mesyuarat AJK 12 Disember"></div>
+   <button type="submit" id="go">Rekod agihan</button>
+   <div class="note" id="msg" role="status"></div>
+  </form>
+  <aside class="panel">
+   <h3>Calon dicadangkan</h3>
+   <p style="margin:6px 0 0;color:var(--muted);font-size:15px" id="sugFor"></p>
+   <div class="sug" id="sug"></div>
+   <p style="color:var(--muted);font-size:13px;margin:14px 0 0">Kedudukan berdasarkan beban semasa, sama ada guru pernah memegang peranan ini, dan elemen kemahiran insaniah baharu yang akan dibina. Keputusan akhir tetap di tangan pentadbir.</p>
+  </aside>
+ </div>
+</div></section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.prog{border:1.5px solid var(--line);border-radius:20px;padding:18px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.prog.selesai{background:var(--soft)}
+.phead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.phead small{color:var(--muted);display:block}
+.asg{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.asg b{display:block;font-size:15px;line-height:1.2}.asg small{color:var(--muted);font-size:13px}
+.asg button{min-height:36px;padding:6px 12px;font-size:14px}
+.empty{display:flex;flex-wrap:wrap;gap:6px}.empty button{min-height:34px;padding:4px 10px;font-size:13px;background:var(--soft);color:var(--ink);border:1.5px dashed var(--line)}
+.adds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.addf{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.addf .fld{flex:1 1 160px;margin:0}
+@media(max-width:760px){.adds{grid-template-columns:1fr}}
+</style>
+<section class="band" id="program"><div class="wrap">
+ <h2>Program dan barisan AJK</h2>
+ <p class="lead">Tekan Putar untuk menggilirkan sesuatu peranan kepada guru lain, atau pilih peranan yang belum diisi. Tamatkan program selepas majlis supaya beban guru dikira semula.</p>
+ <div class="pgrid" id="progs"></div>
+ <div class="adds">
+  <form class="panel addf" id="addT"><div class="fld"><label for="nT">Tambah guru</label><input id="nT" maxlength="40" placeholder="Nama guru"></div><div class="fld"><label for="nS">Subjek</label><input id="nS" maxlength="30" placeholder="Contoh: Geografi"></div><label class="act" style="flex:1 1 100%;margin:0"><input type="checkbox" id="nBG"><span><b>Bakal guru</b><small>Guru pelatih dalam Latihan Mengajar atau Program Perantis Guru. Had beban tersendiri digunakan.</small></span></label><button type="submit">Tambah</button></form>
+  <form class="panel addf" id="addP"><div class="fld"><label for="nP">Tambah program</label><input id="nP" maxlength="50" placeholder="Contoh: Hari Kantin"></div><div class="fld"><label for="nD">Tarikh</label><input id="nD" type="date"></div><button type="submit">Tambah</button></form>
+ </div>
+</div></section>
+
+<style>
+.refl{background:var(--soft)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.rlist{display:grid;gap:8px;margin-top:10px;max-height:520px;overflow:auto;padding:2px}
+.ritem{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--soft)}
+.ritem b{display:block;line-height:1.25}.ritem small{display:block;color:var(--muted);font-size:13px}
+.ritem .hrs{font:800 20px 'Baloo 2',sans-serif;color:var(--coral);white-space:nowrap}
+@media(max-width:860px){.rgrid{grid-template-columns:1fr}}
+</style>
+<section class="band refl" id="refleksi"><div class="wrap">
+ <h2>Refleksi kendiri sebagai bukti</h2>
+ <p class="lead">Peringkat 4: guru, bakal guru dan guru pembimbing merekodkan secara ringkas setiap minggu tugasan yang mengganggu persediaan PdP. Refleksi bertukar daripada catatan deskriptif kepada alat tindakan kerana rekod ini menjadi data audit, selaras dengan saranan bahawa refleksi bermakna perlu disusuli perancangan tindakan (Mohamed et al., 2022).</p>
+ <div class="rgrid">
+  <form class="panel" id="rForm" novalidate>
+   <div class="f2">
+    <div class="fld"><label for="rT">Nama</label><select id="rT"></select></div>
+    <div class="fld"><label for="rD">Tarikh minggu</label><input id="rD" type="date"></div>
+   </div>
+   <div class="fld"><label for="rTask">Tugasan yang mengganggu PdP</label><input id="rTask" list="rTaskList" maxlength="60" placeholder="Contoh: Laporan program dalam dua format"><datalist id="rTaskList"></datalist></div>
+   <div class="f2">
+    <div class="fld"><label for="rCat">Jenis tugasan</label><select id="rCat"></select></div>
+    <div class="fld"><label for="rH">Anggaran masa (jam)</label><input id="rH" type="number" min="0.5" max="40" step="0.5" value="2" inputmode="decimal"></div>
+   </div>
+   <div class="fld"><label for="rEff">Persediaan PdP yang terjejas</label><select id="rEff"></select></div>
+   <div class="fld"><label for="rNote">Catatan ringkas (pilihan)</label><input id="rNote" maxlength="140" placeholder="Contoh: arahan diterima pada hari yang sama"></div>
+   <button type="submit">Rekod refleksi</button>
+   <div class="note" id="rMsg" role="status" style="display:none;margin-top:14px"></div>
+  </form>
+  <div class="panel">
+   <h3>Refleksi terkini</h3>
+   <div class="rlist" id="rList"></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.agrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.cbar{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:15px;margin-top:10px}
+.cbar .fill{background:var(--coral)}.cbar b{text-align:right}
+.alrt{display:grid;gap:8px;margin-top:10px}
+.alrt .note{margin:0}
+.aud-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.aud-top .chip{font-size:14px;padding:6px 12px}
+@media(max-width:860px){.agrid2{grid-template-columns:1fr}}
+@media(max-width:480px){.cbar{grid-template-columns:minmax(0,1fr) 54px}.cbar .track{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band" id="audit"><div class="wrap">
+ <h2>Audit dan semakan berkala</h2>
+ <p class="lead">Peringkat 5: audit beban tugas sekurang-kurangnya dua kali setahun berdasarkan inventori peranan dan rekod refleksi guru, diikuti penambahbaikan senarai tugasan. Keputusan memansuh atau menggabung tugasan kekal di bawah bidang kuasa pentadbir.</p>
+ <div class="aud-top">
+  <span id="audCount"></span>
+  <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="ghost" id="rCsv" type="button">Salin refleksi (CSV)</button><button id="audGo" type="button">Rekod audit penggal ini</button></div>
+ </div>
+ <div class="agrid2">
+  <div class="panel"><h3>Masa terganggu mengikut jenis tugasan</h3><div id="audCat"></div>
+   <h3 style="margin-top:22px">Persediaan PdP yang paling terjejas</h3><div id="audEff"></div></div>
+  <div class="panel"><h3>Cadangan penyelarasan</h3><div class="alrt" id="audSug"></div></div>
+ </div>
+ <textarea id="rCsvBox" readonly aria-label="Data CSV refleksi untuk disalin" style="display:none;margin-top:12px;min-height:140px;font-size:13px"></textarea>
+</div></section>
+
+<style>
+.profil{background:var(--soft)}
+.pf{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:start}
+.who{display:flex;gap:16px;align-items:center;margin:16px 0}.who b{font:800 24px 'Baloo 2',sans-serif;display:block}.who small{color:var(--muted)}
+.hist{display:flex;flex-wrap:wrap;gap:6px}.hist .chip,.who .chip{white-space:normal}
+.ki{display:grid;gap:10px}
+.kirow{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr) 28px;gap:12px;align-items:center;font-size:15px}
+.kirow .track{height:14px}.kirow .fill{background:var(--cob)}.kirow.zero span:first-child{color:var(--muted)}
+.next{margin-top:18px}
+@media(max-width:820px){.pf{grid-template-columns:1fr}}
+@media(max-width:480px){.kirow{grid-template-columns:minmax(0,1fr) 28px}.kirow .track{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band profil" id="profil"><div class="wrap">
+ <h2>Profil kemahiran insaniah guru</h2>
+ <p class="lead">Setiap peranan AJK dipetakan kepada tiga daripada tujuh elemen kemahiran insaniah (Kementerian Pengajian Tinggi, 2006). Profil ini menunjukkan elemen yang sudah kerap diasah dan yang belum diteroka.</p>
+ <div class="pf">
+  <div class="panel">
+   <label for="pT">Pilih guru</label><select id="pT"></select>
+   <div class="who" id="who"></div>
+   <h3 style="font-size:17px;margin-bottom:8px">Peranan yang pernah dipegang</h3>
+   <div class="hist" id="hist"></div>
+  </div>
+  <div class="panel">
+   <h3 style="margin-bottom:14px">Kekerapan elemen diasah</h3>
+   <div class="ki" id="ki"></div>
+   <div class="next" id="next"></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.rtools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px}.rtools .fld{flex:1 1 240px;margin:0}
+.log{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.log time{color:var(--muted);font-size:13px;grid-column:2}.log p{margin:0;grid-column:2}
+#csvBox{display:none;margin-top:12px;min-height:140px;font-size:13px}
+</style>
+<section class="band" id="rekod"><div class="wrap">
+ <h2>Rekod keputusan</h2>
+ <p class="lead">Jejak audit setiap agihan, giliran dan peranan yang dilepaskan, untuk dibentangkan dalam mesyuarat atau laporan pengurusan.</p>
+ <div class="rtools">
+  <div class="fld"><label for="q">Cari rekod</label><input id="q" type="search" placeholder="Nama guru, peranan atau program"></div>
+  <button class="ghost" id="undo" type="button">Buat asal</button>
+  <button class="ghost" id="csv" type="button">Salin agihan (CSV)</button>
+  <button class="warn" id="reset" type="button">Pulih data contoh</button>
+ </div>
+ <div id="logs"></div>
+ <textarea id="csvBox" readonly aria-label="Data CSV untuk disalin"></textarea>
+ <p style="color:var(--muted);font-size:14px;margin-top:14px">Prototaip: data disimpan dalam pelayar peranti ini sahaja. Pelaksanaan sebenar memerlukan pangkalan data sekolah dan kelulusan pentadbir.</p>
+</div></section>
+
+<style>
+.panduan{background:var(--ink);color:var(--bg)}
+.panduan .lead{color:light-dark(#c9cdd8,#4b5060)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:8px 0 40px}
+.step{background:light-dark(#262b38,#e4e7ef);border-radius:18px;padding:18px}
+.step i{font:800 34px/1 'Baloo 2',sans-serif;font-style:normal;color:#ffcf3f;display:block;margin-bottom:8px}
+:root[data-theme=dark] .step i{color:#a86a00}
+.step b{display:block;font-size:17px;margin-bottom:4px}.step span{font-size:15px;opacity:.85}
+.step em{display:block;margin-top:10px;font-style:normal;font-size:13px;font-weight:700;opacity:.7}
+.pnotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:40px}
+.pnotes h3{font-size:19px;margin-bottom:6px;color:#ffcf3f}.pnotes p{margin:0;font-size:15px;opacity:.9}
+:root[data-theme=dark] .pnotes h3{color:#a86a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pnotes h3{color:#a86a00}}
+@media(max-width:900px){.pnotes{grid-template-columns:1fr}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:40px}
+.fact b{display:block;font:800 clamp(34px,4.5vw,48px)/1 'Baloo 2',sans-serif;color:#ffcf3f;margin-bottom:8px}
+.fact p{margin:0;font-size:15px;opacity:.9}
+.refs{font-size:15px;padding-left:0;list-style:none;display:grid;gap:10px}
+.refs li{padding-left:2em;text-indent:-2em}
+.refs a{color:inherit;overflow-wrap:anywhere}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fact b{color:#a86a00}}
+:root[data-theme=dark] .fact b{color:#a86a00}
+</style>
+<section class="band panduan" id="panduan"><div class="wrap">
+ <h2>Panduan dan asas kajian</h2>
+ <p class="lead">Lima peringkat pelaksanaan One In, One Out di sekolah (Jadual 8.1), disokong dapatan kajian dan dasar Kementerian Pendidikan Malaysia (KPM).</p>
+ <div class="steps">
+  <div class="step"><i>1</i><b>Inventori beban tugas</b><span>Senaraikan semua tugasan, program, jawatankuasa dan pelaporan guru pada awal tahun persekolahan.</span><em>Pentadbir sekolah</em></div>
+  <div class="step"><i>2</i><b>Penapisan tugasan baharu</b><span>Nilai setiap tugasan baharu berdasarkan keperluan, kebolehlaksanaan dan impak terhadap kemenjadian murid.</span><em>Pentadbir sekolah</em></div>
+  <div class="step"><i>3</i><b>Penyelarasan tugasan</b><span>Bagi setiap tugasan baharu yang diluluskan, satu tugasan sedia ada dimansuhkan, digabungkan atau diselaraskan, khususnya dokumentasi dan pengisian data yang bertindih.</span><em>Pentadbir dan ketua panitia</em></div>
+  <div class="step"><i>4</i><b>Refleksi kendiri sebagai bukti</b><span>Rekod ringkas setiap minggu tentang tugasan yang mengganggu persediaan PdP, dihimpunkan sebagai data audit.</span><em>Guru, bakal guru dan guru pembimbing</em></div>
+  <div class="step"><i>5</i><b>Audit dan semakan berkala</b><span>Audit sekurang-kurangnya dua kali setahun berdasarkan inventori dan rekod refleksi, diikuti penambahbaikan senarai tugasan.</span><em>Pentadbir sekolah</em></div>
+ </div>
+ <div class="pnotes">
+  <div><h3>Bakal guru</h3><p>Bagi bakal guru dalam Program Perantis Guru atau Latihan Mengajar, guru pembimbing dan pentadbir perlu mengimbangi tugasan tambahan dengan keperluan latihan, iaitu penyediaan RPH, pelaksanaan PdP dan penulisan refleksi, supaya tempoh latihan membina kecekapan pedagogi. Perantis Guru sendiri bertujuan memberi peluang memahami sekolah dan peranan guru di bilik darjah (PuLaMI, 2024).</p></div>
+  <div><h3>Impak yang dijangka</h3><p>Pengurangan tugasan bertindih memberi lebih ruang untuk strategi pedagogi berpusatkan murid, BBM dan PBD, mengurangkan tekanan menyiapkan banyak tugasan dalam masa singkat, dan membolehkan refleksi selepas PdP ditulis dengan lebih teliti dan kritis.</p></div>
+  <div><h3>Syarat kejayaan</h3><p>Keberkesanan bergantung pada komitmen pentadbir kerana keputusan memansuh atau menggabung tugasan di bawah bidang kuasa mereka. Guru dan bakal guru menyumbang maklum balas dan rekod refleksi yang jujur; pentadbir memastikan audit konsisten dan telus.</p></div>
+ </div>
+ <div class="facts">
+  <div class="fact"><b>37.8%</b><p>daripada kira-kira 84 jam kerja mingguan guru sekolah rendah digunakan untuk tugas bukan akademik (31.86 jam), menurut tinjauan terhadap 274 guru di Kota Setar, Kedah (Abdull Sukor Shaari et al., 2006).</p></div>
+  <div class="fact"><b>3,726</b><p>guru sekolah rendah dari 11 daerah di Johor dengan 33 jawatan sampingan berbeza ditinjau dalam kajian beban tugas sampingan guru (Hamdan Hamami &amp; M. Al-Muz-Zammil Yassin, 2022).</p></div>
+  <div class="fact"><b>2019</b><p>KPM memperkenalkan penyelarasan penubuhan jawatankuasa di peringkat sekolah supaya jawatankuasa yang tidak berkaitan tugas mendidik dimansuhkan (Malaysiakini, 2019).</p></div>
+  <div class="fact"><b>2026–2035</b><p>Rancangan Pendidikan Malaysia (RPM) dilancarkan pada Januari 2026, dan KPM menyatakan rancangan ini menetapkan usaha supaya guru dapat memberi tumpuan penuh kepada PdP (Bernama, 2026).</p></div>
+  <div class="fact"><b>2023</b><p>KPM memansuhkan pertandingan, sambutan dan majlis yang tidak memberi impak besar terhadap pembelajaran murid dan hanya menambah beban guru (Sinar Harian, 2023).</p></div>
+  <div class="fact"><b>7</b><p>elemen kemahiran insaniah: komunikasi, pemikiran kritis dan penyelesaian masalah, kerja berpasukan, pembelajaran berterusan, keusahawanan, etika profesional, dan kepimpinan (KPT, 2006).</p></div>
+ </div>
+ <h3 style="margin-bottom:12px">Rujukan</h3>
+ <ol class="refs">
+  <li>Abdul Said Ambotang, &amp; Katriani Maijohn. (2014). Kajian persepsi guru terhadap agihan tugas dan kepuasan kerja. <i>Jurnal Pemikir Pendidikan, 5</i>, 19–33. <a href="https://doi.org/10.51200/jpp.v5i1.8204">https://doi.org/10.51200/jpp.v5i1.8204</a></li>
+  <li>Abdull Sukor Shaari, Abd. Rahim Romle, &amp; Mohamad Yazi Kerya. (2006, Februari 12–14). <i>Beban tugas guru sekolah rendah</i> [Kertas pembentangan]. Seminar Kebangsaan Kepimpinan dan Pengurusan Sekolah, Seremban. <a href="https://core.ac.uk/download/12115975.pdf">core.ac.uk/download/12115975.pdf</a></li>
+  <li>Bernama. (2026, Mac 24). <i>Malaysia Education Blueprint 2026-2036 to tackle teachers' workload</i> [sic]. <a href="https://bernama.com/misc/rss/news.php?id=2537283">bernama.com/misc/rss/news.php?id=2537283</a></li>
+  <li>Campion, M. A., Cheraskin, L., &amp; Stevens, M. J. (1994). Career-related antecedents and outcomes of job rotation. <i>Academy of Management Journal, 37</i>(6), 1518–1542. <a href="https://doi.org/10.5465/256797">https://doi.org/10.5465/256797</a></li>
+  <li>Hamdan Hamami, &amp; M. Al-Muz-Zammil Yassin. (2022). Beban tugas sampingan guru di sekolah rendah di negeri Johor. <i>JuPiDi: Jurnal Kepimpinan Pendidikan, 9</i>(1), 1–20. <a href="https://jupidi.um.edu.my/index.php/JUPIDI/article/view/35155">jupidi.um.edu.my/index.php/JUPIDI/article/view/35155</a></li>
+  <li>Kementerian Pendidikan Malaysia. (2026). <i>Rancangan Pendidikan Malaysia 2026–2035</i>. Kementerian Pendidikan Malaysia.</li>
+  <li>Kementerian Pengajian Tinggi. (2006). <i>Modul pembangunan kemahiran insaniah (soft skills) untuk institusi pengajian tinggi Malaysia</i>. Penerbit Universiti Putra Malaysia.</li>
+  <li>Malaysiakini. (2019, Januari 14). <i>Inisiatif KPM ringankan beban guru: Penyelarasan penubuhan jawatankuasa di peringkat sekolah</i>. <a href="https://www.malaysiakini.com/news/460154">malaysiakini.com/news/460154</a></li>
+  <li>Mohamed, M., Rashid, R. A., &amp; Alqaryouti, M. H. (2022). Conceptualizing the complexity of reflective practice in education. <i>Frontiers in Psychology, 13</i>, 1008234. <a href="https://doi.org/10.3389/fpsyg.2022.1008234">https://doi.org/10.3389/fpsyg.2022.1008234</a></li>
+  <li>Pusat Latihan Mengajar dan Industri (PuLaMI). (2024). <i>Garis panduan Perantis Guru KPR3072</i>. Universiti Pendidikan Sultan Idris. <a href="https://pulami.upsi.edu.my/?p=162">pulami.upsi.edu.my</a></li>
+  <li>Sinar Harian. (2023). <i>KPM mansuh pertandingan, sambutan tidak beri impak</i>. <a href="https://www.sinarharian.com.my/ampArticle/245764">sinarharian.com.my/ampArticle/245764</a></li>
+  <li>Trnka, D., &amp; Thuerer, Y. (2019). <i>One-in, x-out: Regulatory offsetting in selected OECD countries</i> (OECD Regulatory Policy Working Papers No. 11). OECD Publishing. <a href="https://doi.org/10.1787/67d71764-en">https://doi.org/10.1787/67d71764-en</a></li>
+ </ol>
+</div></section>
+
+<style>
+h2{text-shadow:0 3px 0 light-dark(#ffe08a,#3a3f55)}
+.hero h1{text-shadow:0 2px 0 light-dark(#f2b800,#2a2208),0 4px 0 light-dark(#dca300,#211a06),0 6px 0 light-dark(#c48f00,#181304),0 16px 26px rgba(90,60,0,.28)}
+.hero svg.scene{transform:perspective(1400px) rotateY(-7deg) rotateX(3deg);filter:drop-shadow(0 28px 34px rgba(90,60,0,.28))}
+@media(max-width:800px){.hero svg.scene{transform:none}}
+nav{box-shadow:0 8px 22px -10px rgba(0,0,0,.35)}
+button,.btn{background-image:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 60%);box-shadow:0 4px 0 light-dark(#1a2f99,#4c63c9),0 12px 20px -8px rgba(42,75,215,.5);transition:transform .12s,box-shadow .12s}
+button:active,.btn:active{transform:translateY(3px);box-shadow:0 1px 0 light-dark(#1a2f99,#4c63c9),0 4px 10px -6px rgba(42,75,215,.5)}
+button.ghost{box-shadow:0 3px 0 light-dark(#c3cdf5,#151b38),0 8px 14px -10px rgba(42,75,215,.5)}
+button.warn{box-shadow:0 3px 0 light-dark(#f3c1b6,#26120f),0 8px 14px -10px rgba(232,85,63,.5)}
+.hero .cta .alt{box-shadow:0 4px 0 var(--sunink);background-image:none}
+.chip{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.08)}
+.av{box-shadow:0 4px 10px -2px rgba(27,31,42,.35)}
+select,input,textarea{box-shadow:inset 0 2px 4px rgba(0,0,0,.07)}
+.panel,.prog{border-color:transparent;box-shadow:inset 0 1px 0 light-dark(#fff,#ffffff12),0 4px 0 var(--line),0 26px 40px -24px rgba(27,31,42,.45)}
+.prog{transition:transform .2s}.prog:hover{transform:translateY(-4px)}
+.fig{border-top:0;padding:16px 18px;border-radius:20px;background:var(--card);box-shadow:inset 0 1px 0 light-dark(#fff,#ffffff12),0 4px 0 var(--line),0 22px 34px -22px rgba(27,31,42,.45)}
+.fig b{text-shadow:0 3px 0 light-dark(#dfe4f7,#2c3350)}.fig.hot b{text-shadow:0 3px 0 light-dark(#ffd3ca,#4a2620)}
+.row,.cand{box-shadow:inset 0 1px 0 light-dark(#fff,#ffffff10),0 3px 0 var(--line)}
+.track{box-shadow:inset 0 2px 4px rgba(0,0,0,.2)}
+.fill{background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%,rgba(0,0,0,.22));box-shadow:0 3px 8px -2px rgba(27,31,42,.35)}
+.limline{box-shadow:1px 0 0 rgba(255,255,255,.6)}
+.step{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 5px 0 light-dark(#0f121a,#c3c8d4),0 22px 30px -18px rgba(0,0,0,.6)}
+.step i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#1b1f2a!important;background:radial-gradient(circle at 35% 30%,#fff6c2,#ffcf3f 48%,#c08a00);box-shadow:0 4px 0 #8a6200,0 10px 16px -6px rgba(0,0,0,.5)}
+.fact b{text-shadow:0 3px 0 light-dark(#a87600,#5a4300)}
+.empty button{box-shadow:0 2px 0 var(--line)}
+@media (prefers-reduced-motion:reduce){.prog:hover{transform:none}}
+</style>
+<style>
+footer{box-shadow:0 -8px 22px -12px rgba(0,0,0,.3);background:var(--sun);color:var(--sunink);padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:14px}
+footer b{font:800 18px 'Baloo 2',sans-serif}
+</style>
+<footer><b>One In, One Out</b><span>Kurangkan beban, agihkan peluang, asah kemahiran insaniah guru.</span><span>Prototaip demonstrasi</span></footer>
+
+<script>
+{
+const KI={KOM:'Komunikasi',PKPM:'Pemikiran kritis & penyelesaian masalah',KB:'Kerja berpasukan',PBPM:'Pembelajaran berterusan & pengurusan maklumat',KU:'Keusahawanan',EMP:'Etika & moral profesional',KP:'Kepimpinan'};
+const ROLES=[
+ {n:'Teknikal & siaraya',k:['PKPM','PBPM','KB']},
+ {n:'Protokol & tetamu',k:['KOM','EMP','KP']},
+ {n:'Jamuan',k:['KU','KB','PKPM']},
+ {n:'Dokumentasi & laporan',k:['PBPM','KOM','EMP']},
+ {n:'Hadiah & cenderamata',k:['KU','EMP','KB']},
+ {n:'Tempat & dekorasi',k:['KB','PKPM','KU']},
+ {n:'Pengacara & persembahan',k:['KOM','KP','KB']},
+ {n:'Kewangan',k:['EMP','PKPM','KU']},
+ {n:'Setiausaha program',k:['KP','KOM','PBPM']}
+];
+const CATS=[{k:'B2',n:'Tugasan bukan pengajaran'},{k:'B3',n:'Arahan tugasan ad-hoc'},{k:'B5',n:'Tugasan bertindih / kurang penyelarasan'},{k:'L',n:'Lain-lain'}];
+const EFF=['Perancangan strategi PdP (RPH)','Penyediaan BBM','Pelaksanaan PBD','Refleksi selepas PdP'];
+const CRIT=['Keperluan','Kebolehlaksanaan','Impak'];
+const catName=k=>(CATS.find(c=>c.k===k)||{n:k}).n;
+const roleK=n=>(ROLES.find(r=>r.n===n)||{k:[]}).k;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const stamp=()=>new Date().toLocaleString('ms-MY',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const fdate=s=>{if(!s)return 'Tarikh belum ditetapkan';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ms-MY',{day:'numeric',month:'short',year:'numeric'})};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const num=n=>(+n).toLocaleString('ms-MY',{maximumFractionDigits:1});
+
+function seed(){
+ const T=(id,name,subj,h,c,bg)=>({id,name,subj,bg:!!bg,a:{h,c}});
+ const teachers=[T('t1','Cikgu Aisyah','Bahasa Melayu','tudung','#2a4bd7'),T('t2','Cikgu Farid','Reka Bentuk & Teknologi','short','#2a4bd7'),T('t3','Cikgu Mei Ling','Sains','long','#e8553f'),T('t4','Cikgu Kumar','Matematik','short','#1b1f2a'),T('t5','Cikgu Hafiz','Pendidikan Jasmani','short','#e8553f'),T('t6','Cikgu Nurul','Pendidikan Islam','tudung','#1f7a7a'),T('t7','Cikgu Daniel','Bahasa Inggeris','short','#a86a00'),T('t8','Cikgu Siti','Sejarah','tudung','#a14a8c'),T('t9','Cikgu Amir','Bahasa Melayu · Latihan Mengajar','short','#1f7a7a',true)];
+ const programs=[{id:'p0',name:'Hari Anugerah Cemerlang',date:'2026-11-05',st:'Selesai'},{id:'p1',name:'Majlis Persaraan Guru',date:'2027-01-22',st:'Aktif'},{id:'p3',name:'Kejohanan Sukan Tahunan',date:'2027-03-12',st:'Aktif'},{id:'p2',name:'Sambutan Hari Guru',date:'2027-05-16',st:'Aktif'}];
+ const A=(pid,role,tid,st)=>({id:uid(),pid,role,tid,st:st||'Aktif'});
+ const assign=[A('p0','Teknikal & siaraya','t2','Selesai'),A('p0','Pengacara & persembahan','t1','Selesai'),A('p0','Kewangan','t4','Selesai'),A('p0','Protokol & tetamu','t6','Selesai'),
+  A('p1','Teknikal & siaraya','t2'),A('p1','Pengacara & persembahan','t1'),A('p1','Dokumentasi & laporan','t3'),A('p1','Jamuan','t6'),A('p1','Kewangan','t4'),
+  A('p2','Teknikal & siaraya','t2'),A('p2','Protokol & tetamu','t1'),A('p2','Hadiah & cenderamata','t8'),A('p2','Tempat & dekorasi','t7'),A('p2','Pengacara & persembahan','t9'),
+  A('p3','Teknikal & siaraya','t2'),A('p3','Tempat & dekorasi','t2'),A('p3','Setiausaha program','t5'),A('p3','Kewangan','t4'),A('p3','Dokumentasi & laporan','t7')];
+ const R=(tid,d,task,cat,h,eff,note)=>({id:uid(),tid,d,task,cat,h,eff,note:note||''});
+ const refl=[R('t2','2026-11-23','Teknikal & siaraya','B2',4,EFF[0],'Raptai sistem siaraya tiga petang berturut-turut'),R('t1','2026-11-23','Mesyuarat AJK ad-hoc','B3',1.5,EFF[1]),
+  R('t2','2026-11-30','Teknikal & siaraya','B2',3,EFF[1]),R('t3','2026-11-30','Laporan program dalam dua format','B5',2.5,EFF[3],'Laporan sama dihantar melalui borang bercetak dan borang dalam talian'),
+  R('t4','2026-12-07','Penyata kewangan program','B3',2,EFF[0],'Diminta pada hari yang sama'),R('t9','2026-12-07','Pengacara & persembahan','B2',3,EFF[3],'Raptai bertembung dengan masa menulis refleksi Latihan Mengajar'),
+  R('t7','2026-12-07','Laporan program dalam dua format','B5',1.5,EFF[2])];
+ return{lim:3,limBG:1,teachers,programs,assign,refl,audits:[{t:'15 Jun 2026, 03:00 PTG',y:2026}],logs:[
+  {t:'7 Dis 2026, 04:20 PTG',type:'Refleksi',msg:'Cikgu Amir (bakal guru) merekod 3 jam terganggu oleh Pengacara & persembahan (Refleksi selepas PdP).'},
+  {t:'4 Dis 2026, 10:05 PG',type:'Saringan',msg:'Hadiah & cenderamata (Kejohanan Sukan Tahunan) ditangguhkan: gagal kriteria Impak.'},
+  {t:'3 Dis 2026, 09:12 PG',type:'Agihan',msg:'Cikgu Farid dilantik ke Teknikal & siaraya (Kejohanan Sukan Tahunan). Amaran: peranan yang sama dipegang dalam tiga program.'},
+  {t:'5 Nov 2026, 05:30 PTG',type:'Program',msg:'Hari Anugerah Cemerlang ditamatkan. Empat peranan AJK ditutup.'},
+  {t:'15 Jun 2026, 03:00 PTG',type:'Audit',msg:'Audit beban tugas penggal pertama direkodkan.'}]};
+}
+const KEY='oioo-v3';
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S){try{const o=JSON.parse(localStorage.getItem('oioo-v2'));if(o&&Array.isArray(o.teachers)){S=o;S.assign.forEach(a=>{if(a.st==='Dihentikan')a.st='Dimansuhkan'})}}catch(e){}}
+if(!S||!Array.isArray(S.teachers))S=seed();
+if(!Array.isArray(S.refl))S.refl=[];if(!Array.isArray(S.audits))S.audits=[];if(!S.limBG)S.limBG=1;
+const hist=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function commit(fn,type,msg){hist.push(JSON.stringify(S));if(hist.length>40)hist.shift();fn();S.logs.unshift({t:stamp(),type,msg});save();render()}
+
+const T=id=>S.teachers.find(t=>t.id===id);
+const P=id=>S.programs.find(p=>p.id===id);
+const live=a=>a.st==='Aktif'&&(P(a.pid)||{}).st==='Aktif';
+const active=tid=>S.assign.filter(a=>a.tid===tid&&live(a));
+const load=tid=>active(tid).length;
+const limOf=tid=>{const t=T(tid);return t&&t.bg?S.limBG:S.lim};
+const level=tid=>{const l=load(tid),m=limOf(tid);return l>m?'over':l===m?'full':'ok'};
+const lvTxt={ok:'Boleh menerima',full:'Penuh',over:'Melebihi had'};
+const held=(tid,role)=>S.assign.filter(a=>a.tid===tid&&a.role===role).length;
+function kiCount(tid){const c={};Object.keys(KI).forEach(k=>c[k]=0);S.assign.filter(a=>a.tid===tid&&a.st!=='Dihentikan'&&a.st!=='Dimansuhkan').forEach(a=>roleK(a.role).forEach(k=>c[k]++));return c}
+function cands(role,excl){const k=roleK(role);return S.teachers.filter(t=>!excl.includes(t.id)).map(t=>{const l=load(t.id),kc=kiCount(t.id),gain=k.filter(x=>!kc[x]),rep=held(t.id,role);return{t,l,gain,rep,score:l*10+rep*6-gain.length*3+(l>=limOf(t.id)?60:0)+(t.bg?8:0)}}).sort((a,b)=>a.score-b.score)}
+
+function av(t,s){s=s||40;const a=(t&&t.a)||{},c=a.c||'#2a4bd7',tud=a.h==='tudung';
+ const g=d=>`<path d="${d}" fill="${c}"/><path d="${d}" fill="url(#aGloss)"/>`;
+ const back=a.h==='long'?'<path d="M9.5 19q0-12 10.5-12t10.5 12v13h-21z" fill="url(#aHair)"/>':'';
+ const veil=tud?g('M8 41q-2-15 3-22q2-12 9-12t9 12q5 7 3 22z'):'';
+ const hair=a.h==='short'?'<path d="M11 18.5q0-10.5 9-10.5t9 10.5q-3-5.5-9-5.5t-9 5.5z" fill="url(#aHair)"/>':a.h==='long'?'<path d="M11 18.5q1-10.5 9-10.5t9 10.5q-5-5-9-1.2q-4-3.8-9 1.2z" fill="url(#aHair)"/>':'';
+ return `<svg class="av" width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="url(#aBg)"/>${back}${g('M4 42q1-12 16-12t16 12z')}${veil}<circle cx="20" cy="19" r="${tud?7.6:8.6}" fill="url(#aSkin)"/>${hair}<ellipse cx="17.2" cy="19" rx="1.5" ry="1.7" fill="#fff"/><ellipse cx="22.8" cy="19" rx="1.5" ry="1.7" fill="#fff"/><circle cx="17.4" cy="19.4" r="1" fill="#1b1f2a"/><circle cx="23" cy="19.4" r="1" fill="#1b1f2a"/><circle cx="15.8" cy="22" r="1.3" fill="#ff8f80" opacity=".5"/><circle cx="24.2" cy="22" r="1.3" fill="#ff8f80" opacity=".5"/><path d="M18 22.6q2 1.6 4 0" stroke="#7a3b2a" stroke-width="1" fill="none" stroke-linecap="round"/></svg>`}
+
+function renderDash(){
+ const act=S.assign.filter(live),over=S.teachers.filter(t=>level(t.id)==='over').length,rot=S.logs.filter(l=>l.type==='Giliran').length;
+ const avg=S.teachers.length?(act.length/S.teachers.length):0,hrs=S.refl.reduce((s,r)=>s+(+r.h||0),0);
+ $('figs').innerHTML=[[over,'guru melebihi had',over?'hot':''],[act.length,'peranan AJK aktif',''],[num(avg),'purata peranan seorang guru',''],[rot,'giliran direkodkan',''],[num(hrs),'jam gangguan PdP dilaporkan',hrs?'hot':'']].map(f=>`<div class="fig ${f[2]}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+ const max=Math.max(S.lim+2,...S.teachers.map(t=>load(t.id)));
+ $('loads').innerHTML=S.teachers.slice().sort((a,b)=>load(b.id)-load(a.id)).map(t=>{const l=load(t.id),lv=level(t.id);
+  return `<div class="row">${av(t,44)}<div class="nm"><b>${esc(t.name)}</b><small>${esc(t.subj)}${t.bg?' · <strong>Bakal guru</strong>':''}</small></div><div class="track" title="${l} peranan aktif, had ${limOf(t.id)}"><div class="fill ${lv}" style="width:${l/max*100}%"></div><span class="limline" style="left:${limOf(t.id)/max*100}%"></span></div><span class="chip ${lv}">${l}/${limOf(t.id)} · ${lvTxt[lv]}</span></div>`}).join('');
+ if(document.activeElement!==$('lim'))$('lim').value=S.lim;
+ if(document.activeElement!==$('limBG'))$('limBG').value=S.limBG;
+}
+
+function fillSelects(){
+ const keep=[$('fProg').value,$('fRole').value,$('fTeach').value,$('pT').value,$('rT').value];
+ const ap=S.programs.filter(p=>p.st==='Aktif');
+ $('fProg').innerHTML=ap.length?ap.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${esc(fdate(p.date))}</option>`).join(''):'<option value="">Tiada program aktif</option>';
+ $('fRole').innerHTML=ROLES.map(r=>`<option>${esc(r.n)}</option>`).join('');
+ $('fTeach').innerHTML=S.teachers.map(t=>{const l=load(t.id),m=limOf(t.id);return `<option value="${esc(t.id)}">${esc(t.name)}${t.bg?' (bakal guru)':''} — ${l}/${m} peranan aktif${l>=m?' (penuh)':''}</option>`}).join('');
+ const opts=S.teachers.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}${t.bg?' (bakal guru)':''}</option>`).join('');
+ $('pT').innerHTML=opts;$('rT').innerHTML=opts;
+ [['fProg',0],['fRole',1],['fTeach',2],['pT',3],['rT',4]].forEach(([id,i])=>{if(keep[i]&&[...$(id).options].some(o=>o.value===keep[i]))$(id).value=keep[i]});
+}
+
+let serahTarget=null;
+const crit=()=>[$('k1').checked,$('k2').checked,$('k3').checked];
+function updateForm(){
+ const pid=$('fProg').value,role=$('fRole').value,tid=$('fTeach').value,t=T(tid),p=P(pid);
+ const notes=[];serahTarget=null;
+ const cur=S.assign.find(a=>a.pid===pid&&a.role===role&&live(a));
+ const isNew=!!p&&!cur,passed=crit().every(Boolean);
+ $('scr').hidden=!isNew;$('scrFail').hidden=!isNew||passed;
+ if(cur&&cur.tid!==tid)notes.push(['info',`Peranan ini kini dipegang oleh <b>${esc(T(cur.tid).name)}</b>. Rekod ini akan menggilirkannya kepada guru yang dipilih.`]);
+ if(cur&&cur.tid===tid)notes.push(['bad',`${esc(t.name)} sudah memegang peranan ini dalam program tersebut.`]);
+ const r=t?held(tid,role)-(cur&&cur.tid===tid?1:0):0;
+ if(t&&r>0)notes.push(['warn',`${esc(t.name)} pernah memegang <b>${esc(role)}</b> sebanyak ${r} kali. Pertimbangkan giliran supaya kemahiran lain turut diasah.`]);
+ if(t&&t.bg)notes.push(['info',`${esc(t.name)} ialah bakal guru. Pastikan peranan ini tidak mengganggu penyediaan RPH, pelaksanaan PdP dan penulisan refleksi.`]);
+ $('notes').innerHTML=notes.map(n=>`<div class="note ${n[0]}">${n[1]}</div>`).join('');
+ const need=t&&load(tid)>=limOf(tid)&&!(cur&&cur.tid===tid)&&(!isNew||passed);
+ $('rel').hidden=!need;
+ $('go').textContent=isNew&&!passed?'Rekod keputusan saringan':'Rekod agihan';
+ if(need){
+  const mine=active(tid);
+  $('relText').textContent=`${t.name} sudah memegang ${mine.length} peranan aktif (had ${limOf(tid)}${t.bg?' untuk bakal guru':''}). Pilih satu peranan untuk dilepaskan sebelum peranan baharu diterima.`;
+  const kv=$('relA').value;
+  $('relA').innerHTML=mine.map(a=>`<option value="${esc(a.id)}">${esc(a.role)} — ${esc(P(a.pid).name)}</option>`).join('');
+  if(mine.some(a=>a.id===kv))$('relA').value=kv;
+  const ra=S.assign.find(a=>a.id===$('relA').value);
+  if(ra){const c=cands(ra.role,[tid]).find(x=>x.l<limOf(x.t.id));serahTarget=c?c.t.id:null;
+   $('serahTo').textContent=c?`Diserahkan kepada ${c.t.name} (beban ${c.l}${c.rep?'':', belum pernah pegang peranan ini'}).`:'Tiada guru di bawah had yang boleh menerima. Pilih Gabungkan atau Mansuhkan.'}
+ }
+ const excl=cur?[cur.tid]:[];
+ $('sugFor').textContent=p?`${role} · ${p.name}`:'Tiada program aktif.';
+ $('sug').innerHTML=p?cands(role,excl).slice(0,3).map((c,i)=>{const why=[`<span class="chip ${level(c.t.id)}">Beban ${c.l}/${limOf(c.t.id)}</span>`,c.rep?`<span class="chip full">Pernah ${c.rep}×</span>`:'<span class="chip ok">Peranan baharu</span>'].concat(c.t.bg?['<span class="chip done">Bakal guru</span>']:[]).concat(c.gain.map(g=>`<span class="chip done">+ ${esc(KI[g])}</span>`)).join('');
+  return `<div class="cand">${av(c.t,44)}<div><b><span class="rank">${i+1}.</span> ${esc(c.t.name)}</b><small>${esc(c.t.subj)}</small><div class="why">${why}</div></div><button type="button" class="ghost" data-pick="${esc(c.t.id)}">Pilih</button></div>`}).join(''):'';
+}
+
+function renderProgs(){
+ const order=S.programs.slice().sort((a,b)=>(a.st===b.st?0:a.st==='Aktif'?-1:1)||String(a.date).localeCompare(String(b.date)));
+ $('progs').innerHTML=order.map(p=>{const on=p.st==='Aktif';const rows=S.assign.filter(a=>a.pid===p.id&&(on?a.st==='Aktif':a.st==='Selesai'));
+  const filled=rows.map(a=>a.role);const open=on?ROLES.filter(r=>!filled.includes(r.n)):[];
+  return `<article class="prog ${on?'':'selesai'}"><div class="phead"><div><h3>${esc(p.name)}</h3><small>${esc(fdate(p.date))}</small></div><span class="chip ${on?'ok':'done'}">${on?'Aktif':'Selesai'}</span></div>
+  <div>${rows.map(a=>{const t=T(a.tid)||{name:'Guru dipadam',subj:''};return `<div class="asg">${av(t,34)}<div><b>${esc(a.role)}</b><small>${esc(t.name)}${t.bg?' · bakal guru':''}</small></div>${on?`<button type="button" class="ghost" data-rot="${esc(p.id)}|${esc(a.role)}">Putar</button>`:''}</div>`}).join('')||'<p style="color:var(--muted);margin:0">Belum ada AJK.</p>'}</div>
+  ${open.length?`<div><small style="color:var(--muted);display:block;margin-bottom:6px">${open.length} peranan belum diisi · perlu saringan sebelum diwujudkan</small><div class="empty">${open.map(r=>`<button type="button" data-rot="${esc(p.id)}|${esc(r.n)}">${esc(r.n)}</button>`).join('')}</div></div>`:''}
+  ${on?`<button type="button" class="warn" data-end="${esc(p.id)}">Tamatkan program</button>`:''}</article>`}).join('');
+}
+
+function renderRefl(){
+ const tasks=[...new Set(ROLES.map(r=>r.n).concat(S.refl.map(r=>r.task)))];
+ $('rTaskList').innerHTML=tasks.map(x=>`<option value="${esc(x)}">`).join('');
+ const ls=S.refl.slice().sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,12);
+ $('rList').innerHTML=ls.length?ls.map(r=>{const t=T(r.tid)||{name:'Guru dipadam'};return `<div class="ritem">${av(t,34)}<div><b>${esc(r.task)}</b><small>${esc(t.name)}${t.bg?' (bakal guru)':''} · ${esc(fdate(r.d))} · ${esc(catName(r.cat))}</small><small>Terjejas: ${esc(r.eff)}${r.note?' · '+esc(r.note):''}</small></div><span class="hrs">${num(r.h)} j</span></div>`}).join(''):'<p style="color:var(--muted);margin:0">Belum ada refleksi direkodkan.</p>';
+}
+
+function auditData(){
+ const groups={};
+ S.refl.forEach(r=>{const k=String(r.task).trim().toLowerCase();const g=groups[k]||(groups[k]={task:r.task,n:0,h:0,who:new Set(),cats:{}});g.n++;g.h+=+r.h||0;g.who.add(r.tid);g.cats[r.cat]=(g.cats[r.cat]||0)+(+r.h||0)});
+ const hot=Object.values(groups).filter(g=>g.n>=2||g.h>=4).sort((a,b)=>b.h-a.h).slice(0,4);
+ const overT=S.teachers.filter(t=>level(t.id)==='over');
+ const reps=[];S.teachers.forEach(t=>{const c={};active(t.id).forEach(a=>c[a.role]=(c[a.role]||0)+1);Object.entries(c).forEach(([role,n])=>{if(n>=2)reps.push({t,role,n})})});
+ return{hot,overT,reps};
+}
+const ACT={B2:'Pertimbangkan untuk mansuh, gabung, atau gilirkan kepada guru lain.',B3:'Saring melalui tiga kriteria sebelum arahan diedarkan kepada guru.',B5:'Gabungkan atau selaraskan dokumentasi dan pengisian data yang bertindih fungsi.',L:'Bincangkan keperluannya dalam mesyuarat audit.'};
+function renderAudit(){
+ const y=new Date().getFullYear(),na=S.audits.filter(a=>a.y===y).length,last=S.audits[S.audits.length-1];
+ $('audCount').innerHTML=`<span class="chip ${na>=2?'ok':'full'}">${na} daripada 2 audit tahun ${y}</span>${last?` <small style="color:var(--muted)">Audit terakhir: ${esc(last.t)}</small>`:''}`;
+ const bars=(rows,unit)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>`<div class="cbar"><span>${esc(r[0])}</span><div class="track"><div class="fill" style="width:${r[1]/mx*100}%"></div></div><b>${num(r[1])}${unit}</b></div>`).join('')};
+ $('audCat').innerHTML=S.refl.length?bars(CATS.map(c=>[c.n,S.refl.filter(r=>r.cat===c.k).reduce((s,r)=>s+(+r.h||0),0)]),' j'):'<p style="color:var(--muted)">Tiada data refleksi.</p>';
+ $('audEff').innerHTML=S.refl.length?bars(EFF.map(e=>[e,S.refl.filter(r=>r.eff===e).length]),'×'):'';
+ const{hot,overT,reps}=auditData(),out=[];
+ hot.forEach(g=>{const dom=Object.entries(g.cats).sort((a,b)=>b[1]-a[1])[0][0];const who=[...g.who].map(id=>(T(id)||{name:'?'}).name).join(', ');
+  out.push(['warn',`<b>${esc(g.task)}</b> dilaporkan ${g.n} kali (${num(g.h)} jam) oleh ${esc(who)}. ${ACT[dom]||ACT.L}`])});
+ if(overT.length)out.push(['bad',`${overT.map(t=>`<b>${esc(t.name)}</b>`).join(', ')} melebihi had beban. Laksanakan satu masuk, satu keluar pada agihan seterusnya.`]);
+ reps.forEach(x=>out.push(['info',`<b>${esc(x.t.name)}</b> memegang ${esc(x.role)} dalam ${x.n} program aktif. Gilirkan sekurang-kurangnya satu untuk membuka peluang kepada guru lain.`]));
+ $('audSug').innerHTML=out.length?out.map(n=>`<div class="note ${n[0]}">${n[1]}</div>`).join(''):'<div class="note info">Tiada isu ketara. Teruskan pemantauan melalui refleksi mingguan.</div>';
+}
+
+function renderProfil(){
+ const t=T($('pT').value)||S.teachers[0];if(!t){$('who').innerHTML='';return}
+ const l=load(t.id),lv=level(t.id);
+ $('who').innerHTML=`${av(t,72)}<div><b>${esc(t.name)}</b><small>${esc(t.subj)}${t.bg?' · Bakal guru':''}</small><div style="margin-top:6px"><span class="chip ${lv}">${l}/${limOf(t.id)} peranan aktif · ${lvTxt[lv]}</span></div></div>`;
+ const hs=S.assign.filter(a=>a.tid===t.id);
+ $('hist').innerHTML=hs.length?hs.map(a=>`<span class="chip ${a.st==='Aktif'?'ok':'done'}" title="${esc(a.st)}">${esc(a.role)} · ${esc((P(a.pid)||{}).name||'')}</span>`).join(''):'<span style="color:var(--muted)">Belum pernah memegang peranan AJK.</span>';
+ const kc=kiCount(t.id),mx=Math.max(3,...Object.values(kc));
+ $('ki').innerHTML=Object.keys(KI).map(k=>`<div class="kirow ${kc[k]?'':'zero'}"><span>${KI[k]}</span><div class="track"><div class="fill" style="width:${kc[k]/mx*100}%"></div></div><b>${kc[k]}</b></div>`).join('');
+ const gaps=Object.keys(KI).filter(k=>!kc[k]);
+ const best=ROLES.map(r=>({r,g:r.k.filter(k=>gaps.includes(k)).length})).filter(x=>x.g).sort((a,b)=>b.g-a.g).slice(0,3);
+ $('next').innerHTML=gaps.length?`<div class="note warn"><b>Belum diteroka:</b> ${gaps.map(g=>KI[g]).join(', ')}.<br>Peranan dicadangkan untuk giliran seterusnya: ${best.map(x=>`<b>${esc(x.r.n)}</b>`).join(', ')}.</div>`:'<div class="note info">Semua tujuh elemen pernah diasah melalui peranan AJK. Agihkan peranan kepimpinan kepada guru ini untuk membimbing rakan.</div>';
+}
+
+function renderLogs(){
+ const q=$('q').value.trim().toLowerCase();
+ const ls=S.logs.filter(l=>!q||(l.msg+' '+l.type).toLowerCase().includes(q));
+ const cls={Agihan:'ok',Giliran:'full',Program:'done',Tetapan:'done',Guru:'done',Lepas:'over',Saringan:'over',Audit:'ok',Refleksi:'done'};
+ $('logs').innerHTML=ls.length?ls.map(l=>`<div class="log"><span class="chip ${cls[l.type]||'done'}" style="align-self:start">${esc(l.type)}</span><p>${esc(l.msg)}</p><time>${esc(l.t)}</time></div>`).join(''):'<p style="color:var(--muted)">Tiada rekod yang sepadan.</p>';
+ $('undo').disabled=!hist.length;$('undo').style.opacity=hist.length?1:.5;
+}
+
+function render(){renderDash();fillSelects();updateForm();renderProgs();renderRefl();renderAudit();renderProfil();renderLogs()}
+
+function msg(text,kind,id){const m=$(id||'msg');m.className='note '+(kind||'info');m.textContent=text;m.style.display='block'}
+const clearCrit=()=>{['k1','k2','k3'].forEach(k=>$(k).checked=false)};
+
+$('rCat').innerHTML=CATS.map(c=>`<option value="${c.k}">${esc(c.n)}</option>`).join('');
+$('rEff').innerHTML=EFF.map(e=>`<option>${esc(e)}</option>`).join('');
+$('rD').value=today();
+
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const pid=$('fProg').value,role=$('fRole').value,tid=$('fTeach').value,t=T(tid),p=P(pid),note=$('fNote').value.trim();
+ if(!p){msg('Tiada program aktif. Tambah program dahulu.','bad');return}
+ const cur=S.assign.find(a=>a.pid===pid&&a.role===role&&live(a));
+ const isNew=!cur,cr=crit();
+ if(isNew&&!cr.every(Boolean)){
+  const fail=CRIT.filter((c,i)=>!cr[i]),dec=$('scrAct').value;
+  const m=`${role} (${p.name}) ${dec.toLowerCase()}: gagal kriteria ${fail.join(', ')}.${note?' Catatan: '+note:''}`;
+  commit(()=>{},'Saringan',m);clearCrit();updateForm();$('fNote').value='';msg(m,'warn');return}
+ if(!t){msg('Pilih guru.','bad');return}
+ if(cur&&cur.tid===tid){msg(`${t.name} sudah memegang peranan ini.`,'bad');return}
+ const need=load(tid)>=limOf(tid);let ra=null;const act=(document.querySelector('input[name=act]:checked')||{}).value;
+ if(need){ra=S.assign.find(a=>a.id===$('relA').value);if(!ra){msg('Pilih peranan yang hendak dilepaskan.','bad');return}
+  if(act==='Selaraskan'&&!serahTarget){msg('Tiada guru di bawah had untuk menerima peranan itu. Pilih Gabungkan atau Mansuhkan.','bad');return}}
+ const parts=[`${t.name} dilantik ke ${role} (${p.name}).`];let type='Agihan';
+ if(isNew)parts.push('Lulus saringan keperluan, kebolehlaksanaan dan impak.');
+ commit(()=>{
+  if(cur){cur.st='Digilirkan';parts.push(`Digilirkan daripada ${T(cur.tid).name}.`);type='Giliran'}
+  if(ra){const rp=P(ra.pid).name;
+   if(act==='Selaraskan'){ra.st='Diserahkan';S.assign.push({id:uid(),pid:ra.pid,role:ra.role,tid:serahTarget,st:'Aktif'});parts.push(`Keluar: ${ra.role} (${rp}) diselaraskan semula kepada ${T(serahTarget).name}.`)}
+   else if(act==='Gabungkan'){ra.st='Digabungkan';parts.push(`Keluar: ${ra.role} (${rp}) digabungkan dengan peranan lain.`)}
+   else{ra.st='Dimansuhkan';parts.push(`Keluar: ${ra.role} (${rp}) dimansuhkan.`)}}
+  S.assign.push({id:uid(),pid,role,tid,st:'Aktif'});
+  if(note)parts.push(`Catatan: ${note}`);
+ },type,parts.join(' '));
+ clearCrit();updateForm();$('fNote').value='';msg(parts.join(' '),'info');
+});
+
+$('rForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const tid=$('rT').value,t=T(tid),task=$('rTask').value.trim(),h=parseFloat($('rH').value),d=$('rD').value||today(),cat=$('rCat').value,eff=$('rEff').value,note=$('rNote').value.trim();
+ if(!t){msg('Pilih nama guru.','bad','rMsg');return}
+ if(!task){msg('Nyatakan tugasan yang mengganggu PdP.','bad','rMsg');$('rTask').focus();return}
+ if(!(h>0)){msg('Masukkan anggaran masa dalam jam.','bad','rMsg');return}
+ const m=`${t.name}${t.bg?' (bakal guru)':''} merekod ${num(h)} jam terganggu oleh ${task} (${eff}).`;
+ commit(()=>S.refl.push({id:uid(),tid,d,task,cat,h,eff,note}),'Refleksi',m);
+ $('rTask').value='';$('rNote').value='';msg('Refleksi direkodkan dan akan dikira dalam audit.','info','rMsg');
+});
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pick){$('fTeach').value=b.dataset.pick;updateForm();$('msg').style.display='none';$('fTeach').focus()}
+ if(b.dataset.rot){const[pid,role]=b.dataset.rot.split('|');$('fProg').value=pid;$('fRole').value=role;$('msg').style.display='none';clearCrit();
+  const cur=S.assign.find(a=>a.pid===pid&&a.role===role&&live(a));const c=cands(role,cur?[cur.tid]:[])[0];if(c)$('fTeach').value=c.t.id;
+  updateForm();document.getElementById('agihan').scrollIntoView();$('fTeach').focus({preventScroll:true})}
+ if(b.dataset.end){const p=P(b.dataset.end);if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tekan lagi untuk sahkan';return}
+  commit(()=>{p.st='Selesai';S.assign.forEach(a=>{if(a.pid===p.id&&a.st==='Aktif')a.st='Selesai'})},'Program',`${p.name} ditamatkan. Peranan AJK program ini ditutup dan beban guru dikira semula.`)}
+});
+['fProg','fRole'].forEach(id=>$(id).addEventListener('change',()=>{clearCrit();$('msg').style.display='none';updateForm()}));
+['fTeach','relA','k1','k2','k3'].forEach(id=>$(id).addEventListener('change',()=>{$('msg').style.display='none';updateForm()}));
+$('pT').addEventListener('change',renderProfil);
+$('q').addEventListener('input',renderLogs);
+$('lim').addEventListener('change',()=>{const v=Math.max(1,Math.min(8,parseInt($('lim').value,10)||S.lim));if(v===S.lim){$('lim').value=v;return}commit(()=>{S.lim=v},'Tetapan',`Had peranan aktif seorang guru ditukar kepada ${v}.`)});
+$('limBG').addEventListener('change',()=>{const v=Math.max(1,Math.min(4,parseInt($('limBG').value,10)||S.limBG));if(v===S.limBG){$('limBG').value=v;return}commit(()=>{S.limBG=v},'Tetapan',`Had peranan aktif seorang bakal guru ditukar kepada ${v}.`)});
+$('addT').addEventListener('submit',e=>{e.preventDefault();const n=$('nT').value.trim(),s=$('nS').value.trim(),bg=$('nBG').checked;if(!n)return;
+ const looks=['short','tudung','long'],cols=['#2a4bd7','#e8553f','#1f7a7a','#a86a00','#a14a8c'];const i=S.teachers.length;
+ commit(()=>S.teachers.push({id:'t'+uid(),name:n,subj:s||(bg?'Latihan Mengajar':'Subjek belum dinyatakan'),bg,a:{h:looks[i%3],c:cols[i%5]}}),'Guru',`${n}${bg?' (bakal guru)':''} ditambah ke senarai guru.`);$('nT').value='';$('nS').value='';$('nBG').checked=false});
+$('addP').addEventListener('submit',e=>{e.preventDefault();const n=$('nP').value.trim();if(!n)return;
+ commit(()=>S.programs.push({id:'p'+uid(),name:n,date:$('nD').value,st:'Aktif'}),'Program',`Program ${n} ditambah.`);$('nP').value='';$('nD').value=''});
+$('undo').addEventListener('click',()=>{if(!hist.length)return;S=JSON.parse(hist.pop());save();render();msg('Tindakan terakhir dibatalkan.','info')});
+$('reset').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tekan lagi untuk sahkan';setTimeout(()=>{b.dataset.sure='';b.textContent='Pulih data contoh'},4000);return}
+ hist.push(JSON.stringify(S));S=seed();save();render();b.dataset.sure='';b.textContent='Pulih data contoh'});
+$('audGo').addEventListener('click',()=>{const y=new Date().getFullYear(),{hot,overT,reps}=auditData(),hrs=S.refl.reduce((s,r)=>s+(+r.h||0),0);
+ commit(()=>S.audits.push({t:stamp(),y}),'Audit',`Audit beban tugas: ${S.refl.length} rekod refleksi (${num(hrs)} jam), ${overT.length} guru melebihi had, ${hot.length+reps.length} cadangan penyelarasan untuk dibentangkan kepada pentadbir.`)});
+function copyCsv(rows,btn,box,label){
+ const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+ box.value=csv;
+ const ok=()=>{btn.textContent='Disalin';setTimeout(()=>btn.textContent=label,2000)};
+ const fail=()=>{box.style.display='block';box.focus();box.select()};
+ try{navigator.clipboard.writeText(csv).then(ok,fail)}catch(err){fail()}
+}
+$('csv').addEventListener('click',()=>copyCsv([['Program','Tarikh','Peranan','Guru','Status']].concat(S.assign.map(a=>{const p=P(a.pid)||{},t=T(a.tid)||{};return[p.name||'',p.date||'',a.role,t.name||'',a.st]})),$('csv'),$('csvBox'),'Salin agihan (CSV)'));
+$('rCsv').addEventListener('click',()=>copyCsv([['Nama','Bakal guru','Tarikh','Tugasan','Jenis','Jam','PdP terjejas','Catatan']].concat(S.refl.map(r=>{const t=T(r.tid)||{};return[t.name||'',t.bg?'Ya':'Tidak',r.d,r.task,catName(r.cat),r.h,r.eff,r.note]})),$('rCsv'),$('rCsvBox'),'Salin refleksi (CSV)'));
+render();
+}
+</script>
+</body>
+</html>
