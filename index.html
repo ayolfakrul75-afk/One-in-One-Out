@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>One In, One Out</title>
-<meta name="claude:search" content="Sistem prototaip dasar One In, One Out untuk audit dan penyelarasan beban tugas guru sekolah. Setiap peranan AJK baharu disaring melalui tiga kriteria (keperluan, kebolehlaksanaan, impak), dan guru yang sudah penuh mesti melepaskan satu peranan yang dimansuhkan, digabungkan atau diselaraskan semula. Ada dapatan soal selidik kajian, papan pemuka beban guru dan bakal guru, cadangan calon giliran, rekod refleksi mingguan, audit berkala, profil kemahiran insaniah dan rekod keputusan, dengan ilustrasi kartun 3D dan warna kuning sekolah.">
+<meta name="claude:search" content="Sistem prototaip dasar One In, One Out untuk audit dan penyelarasan beban tugas guru sekolah. Pentadbir mengurus AJK setiap program (tambah peranan selepas saringan tiga kriteria, buang peranan yang tidak relevan), mengagihkan peranan dengan had beban, dan memuat naik minit mesyuarat setiap program. Ada papan pemuka beban guru dan bakal guru, refleksi mingguan, audit berkala, profil kemahiran insaniah dan rekod keputusan, dengan ilustrasi kartun 3D dan warna kuning sekolah.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -48,7 +48,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);ma
 <nav><div class="wrap">
  <a class="logo" href="#utama"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="17" fill="#000" opacity=".25"/><circle cx="20" cy="19" r="17" fill="#1b1f2a"/><circle cx="20" cy="19" r="17" fill="url(#aGloss)"/><path d="M11 15h15l-4-4M29 23H14l4 4" stroke="#a87600" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1.5)"/><path d="M11 15h15l-4-4M29 23H14l4 4" stroke="#ffcf3f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One In, One Out</span></a>
  <div class="links">
-  <a href="#asas">Asas inovasi</a><a href="#pemuka">Papan pemuka</a><a href="#agihan">Agihan AJK</a><a href="#program">Program</a><a href="#refleksi">Refleksi</a><a href="#audit">Audit</a><a href="#profil">Profil guru</a><a href="#rekod">Rekod</a><a href="#panduan">Panduan</a>
+  <a href="#asas">Asas inovasi</a><a href="#pemuka">Papan pemuka</a><a href="#agihan">Agihan AJK</a><a href="#program">Program</a><a href="#minit">Minit</a><a href="#refleksi">Refleksi</a><a href="#audit">Audit</a><a href="#profil">Profil guru</a><a href="#rekod">Rekod</a><a href="#panduan">Panduan</a>
  </div>
 </div></nav>
 
@@ -281,7 +281,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);ma
 </style>
 <section class="band agihan" id="agihan"><div class="wrap">
  <h2>Agih peranan AJK</h2>
- <p class="lead">Pilih program, peranan dan guru. Sistem menyemak had beban, mengesan peranan yang berulang, dan mencadangkan calon yang paling wajar untuk giliran.</p>
+ <p class="lead">Pilih program, peranan dan guru. Senarai peranan mengikut AJK program itu sendiri (tambah atau buang peranan di bahagian Program). Sistem menyemak had beban, mengesan peranan yang berulang, dan mencadangkan calon yang paling wajar untuk giliran.</p>
  <div class="agrid">
   <form class="panel" id="form" novalidate>
    <div class="f2">
@@ -290,17 +290,6 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);ma
    </div>
    <div class="fld"><label for="fTeach">Guru yang dilantik</label><select id="fTeach"></select></div>
    <div id="notes"></div>
-   <fieldset class="scr" id="scr">
-    <legend>Saringan peranan baharu (peringkat 2)</legend>
-    <p style="margin:0 0 8px;color:var(--muted);font-size:14px">Peranan ini belum wujud dalam program tersebut. Tandakan kriteria yang dipenuhi.</p>
-    <label class="act"><input type="checkbox" id="k1"><span><b>Keperluan</b><small>Benar-benar perlu dan tidak bertindih dengan tugasan sedia ada.</small></span></label>
-    <label class="act"><input type="checkbox" id="k2"><span><b>Kebolehlaksanaan</b><small>Boleh disiapkan dalam masa bekerja tanpa menjejaskan persediaan PdP.</small></span></label>
-    <label class="act"><input type="checkbox" id="k3"><span><b>Impak</b><small>Menyumbang secara langsung kepada kemenjadian murid.</small></span></label>
-    <div id="scrFail" hidden style="margin-top:10px">
-     <label for="scrAct">Keputusan bagi peranan yang gagal saringan</label>
-     <select id="scrAct"><option>Ditolak</option><option>Ditangguhkan</option><option>Digabungkan dengan tugasan lain</option></select>
-    </div>
-   </fieldset>
    <div class="rel" id="rel" hidden>
     <h3>Satu masuk, satu keluar</h3>
     <p style="margin:0" id="relText"></p>
@@ -335,20 +324,107 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);ma
 .empty{display:flex;flex-wrap:wrap;gap:6px}.empty button{min-height:34px;padding:4px 10px;font-size:13px;background:var(--soft);color:var(--ink);border:1.5px dashed var(--line)}
 .adds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
 .addf{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.addf .fld{flex:1 1 160px;margin:0}
-@media(max-width:760px){.adds{grid-template-columns:1fr}}
+.urus{margin-top:22px}
+.uhead{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:16px}
+.uhead p{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:70ch}
+.ugrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.urus h4{font:800 17px 'Baloo 2',sans-serif;margin:0 0 10px}
+.ulist{display:grid;gap:6px}
+.urole{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--soft)}
+.urole b{display:block;font-size:15px;line-height:1.25}.urole small{color:var(--muted);font-size:13px}
+.urole button{min-height:36px;padding:6px 12px;font-size:14px}
+.kichk{display:flex;flex-wrap:wrap;gap:6px}
+.kichk label{display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:14px;margin:0;padding:6px 10px;border:1.5px solid var(--line);border-radius:99px;cursor:pointer}
+.kichk label:has(input:checked){border-color:var(--cob);background:var(--cobsoft);color:var(--cob)}
+.kichk input{width:16px;min-height:16px;margin:0;accent-color:var(--cob)}
+.plinks{display:flex;flex-wrap:wrap;gap:8px}.plinks button{min-height:38px;padding:6px 12px;font-size:14px}
+@media(max-width:760px){.adds,.ugrid{grid-template-columns:1fr}}
 </style>
 <section class="band" id="program"><div class="wrap">
  <h2>Program dan barisan AJK</h2>
- <p class="lead">Tekan Putar untuk menggilirkan sesuatu peranan kepada guru lain, atau pilih peranan yang belum diisi. Tamatkan program selepas majlis supaya beban guru dikira semula.</p>
+ <p class="lead">Setiap majlis berbeza AJK-nya. Gunakan Urus AJK untuk menambah peranan yang benar-benar perlu (selepas saringan) atau membuang peranan yang tidak relevan. Tekan Putar untuk menggilirkan peranan, dan tamatkan program selepas majlis supaya beban guru dikira semula.</p>
  <div class="pgrid" id="progs"></div>
+ <div class="panel urus" id="urus">
+  <div class="uhead"><div><h3>Urus AJK program</h3><p>Tambah atau buang peranan AJK bagi program yang dipilih. Peranan baharu mesti lulus saringan tiga kriteria; peranan yang dibuang dikira sebagai dimansuhkan dan mengurangkan beban guru yang memegangnya.</p></div><div class="fld" style="margin:0;min-width:240px"><label for="uP">Program</label><select id="uP"></select></div></div>
+  <div class="ugrid">
+   <div><h4>Peranan dalam program ini</h4><div class="ulist" id="uList"></div></div>
+   <form id="uAdd" novalidate>
+    <h4>Tambah peranan AJK</h4>
+    <div class="fld"><label for="uSrc">Peranan</label><select id="uSrc"></select></div>
+    <div id="uNew" hidden>
+     <div class="fld"><label for="uName">Nama peranan baharu</label><input id="uName" maxlength="40" placeholder="Contoh: Pengangkutan murid"></div>
+     <div class="fld" style="margin-bottom:8px"><label>Elemen kemahiran insaniah yang diasah (pilih 1 hingga 3)</label><div class="kichk" id="uKI"></div></div>
+    </div>
+    <fieldset class="scr">
+     <legend>Saringan tugasan baharu (peringkat 2)</legend>
+     <label class="act"><input type="checkbox" id="k1"><span><b>Keperluan</b><small>Benar-benar perlu dan tidak bertindih dengan peranan sedia ada.</small></span></label>
+     <label class="act"><input type="checkbox" id="k2"><span><b>Kebolehlaksanaan</b><small>Boleh disiapkan dalam masa bekerja tanpa menjejaskan persediaan PdP.</small></span></label>
+     <label class="act"><input type="checkbox" id="k3"><span><b>Impak</b><small>Menyumbang secara langsung kepada kemenjadian murid.</small></span></label>
+     <div id="scrFail" hidden style="margin-top:4px"><label for="scrAct">Keputusan jika gagal saringan</label><select id="scrAct"><option>Ditolak</option><option>Ditangguhkan</option><option>Digabungkan dengan tugasan lain</option></select></div>
+    </fieldset>
+    <button type="submit" id="uGo">Tambah ke program</button>
+    <div class="note" id="uMsg" role="status" style="display:none;margin-top:12px"></div>
+   </form>
+  </div>
+ </div>
  <div class="adds">
   <form class="panel addf" id="addT"><div class="fld"><label for="nT">Tambah guru</label><input id="nT" maxlength="40" placeholder="Nama guru"></div><div class="fld"><label for="nS">Subjek</label><input id="nS" maxlength="30" placeholder="Contoh: Geografi"></div><label class="act" style="flex:1 1 100%;margin:0"><input type="checkbox" id="nBG"><span><b>Bakal guru</b><small>Guru pelatih dalam Latihan Mengajar atau Program Perantis Guru. Had beban tersendiri digunakan.</small></span></label><button type="submit">Tambah</button></form>
-  <form class="panel addf" id="addP"><div class="fld"><label for="nP">Tambah program</label><input id="nP" maxlength="50" placeholder="Contoh: Hari Kantin"></div><div class="fld"><label for="nD">Tarikh</label><input id="nD" type="date"></div><button type="submit">Tambah</button></form>
+  <form class="panel addf" id="addP"><div class="fld"><label for="nP">Tambah program</label><input id="nP" maxlength="50" placeholder="Contoh: Hari Kantin"></div><div class="fld"><label for="nD">Tarikh</label><input id="nD" type="date"></div><div class="fld" style="flex-basis:100%"><label for="nTpl">Templat AJK permulaan</label><select id="nTpl"></select></div><button type="submit">Tambah</button></form>
  </div>
 </div></section>
 
 <style>
-.refl{background:var(--soft)}
+.minit{background:var(--soft)}
+.mgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.drop{display:grid;place-items:center;text-align:center;gap:4px;border:2px dashed var(--line);border-radius:16px;padding:18px;background:var(--soft);cursor:pointer}
+.drop.on{border-color:var(--cob);background:var(--cobsoft)}
+.drop b{font-size:16px}.drop small{color:var(--muted)}
+.mlist{display:grid;gap:10px;margin-top:12px}
+.mitem{border-radius:16px;padding:14px;background:var(--soft);display:grid;gap:8px}
+.mtop{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:flex-start}
+.mtop b{display:block;font-size:16px;line-height:1.25}.mtop small{color:var(--muted);font-size:13px}
+.mitem p{margin:0;font-size:15px}
+.mfile{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.mbtns{display:flex;flex-wrap:wrap;gap:6px}.mbtns button{min-height:36px;padding:6px 12px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:860px){.mgrid{grid-template-columns:1fr}}
+</style>
+<section class="band minit" id="minit"><div class="wrap">
+ <h2>Minit mesyuarat program</h2>
+ <p class="lead">Muat naik minit mesyuarat AJK bagi setiap program sebagai bukti keputusan, termasuk keputusan menambah, membuang atau menggilirkan peranan. Mengikut Pekeliling Kemajuan Pentadbiran Awam Bil. 2 Tahun 1991, minit yang telah diluluskan pengerusi diedarkan kepada ahli tidak lewat seminggu selepas mesyuarat.</p>
+ <div class="mgrid">
+  <form class="panel" id="mForm" novalidate>
+   <div class="fld"><label for="mP">Program</label><select id="mP"></select></div>
+   <div class="f2">
+    <div class="fld"><label for="mBil">Bilangan mesyuarat</label><input id="mBil" maxlength="30"></div>
+    <div class="fld"><label for="mD">Tarikh mesyuarat</label><input id="mD" type="date"></div>
+   </div>
+   <div class="f2">
+    <div class="fld"><label for="mSt">Status minit</label><select id="mSt"><option value="Draf">Draf</option><option value="Disahkan">Diluluskan pengerusi</option></select></div>
+    <div class="fld"><label for="mE">Tarikh diedarkan (jika sudah)</label><input id="mE" type="date"></div>
+   </div>
+   <div class="fld"><label for="mDec">Keputusan dan tindakan utama</label><textarea id="mDec" rows="3" maxlength="400" placeholder="Contoh: Peranan Jamuan digabungkan dengan Tempat &amp; dekorasi. Tindakan: Setiausaha program."></textarea></div>
+   <div class="fld">
+    <label for="mF">Fail minit (PDF, Word atau gambar, maksimum 10 MB)</label>
+    <label class="drop" id="mDrop" for="mF"><b id="mFName">Pilih atau seret fail ke sini</b><small>.pdf, .doc, .docx, .jpg, .png</small></label>
+    <input id="mF" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,image/*" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0">
+   </div>
+   <button type="submit">Simpan minit</button>
+   <div class="note" id="mMsg" role="status" style="display:none;margin-top:12px"></div>
+  </form>
+  <div class="panel">
+   <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between">
+    <h3>Arkib minit</h3>
+    <div class="fld" style="margin:0;min-width:220px"><label for="mFilter">Tapis program</label><select id="mFilter"></select></div>
+   </div>
+   <div class="mlist" id="mList"></div>
+  </div>
+ </div>
+ <p style="color:var(--muted);font-size:14px;margin-top:14px">Prototaip: fail minit disimpan dalam pelayar peranti ini sahaja dan tidak dihantar ke mana-mana pelayan. Pelaksanaan sebenar memerlukan storan rasmi sekolah supaya minit dapat dirujuk semula sebagai rekod.</p>
+</div></section>
+
+<style>
+.refl{background:var(--bg)}
 .rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .rlist{display:grid;gap:8px;margin-top:10px;max-height:520px;overflow:auto;padding:2px}
 .ritem{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--soft)}
@@ -393,7 +469,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);ma
 @media(max-width:860px){.agrid2{grid-template-columns:1fr}}
 @media(max-width:480px){.cbar{grid-template-columns:minmax(0,1fr) 54px}.cbar .track{grid-column:1/-1;grid-row:2}}
 </style>
-<section class="band" id="audit"><div class="wrap">
+<section class="band" id="audit" style="background:var(--soft)"><div class="wrap">
  <h2>Audit dan semakan berkala</h2>
  <p class="lead">Peringkat 5: audit beban tugas sekurang-kurangnya dua kali setahun berdasarkan inventori peranan dan rekod refleksi guru, diikuti penambahbaikan senarai tugasan. Keputusan memansuh atau menggabung tugasan kekal di bawah bidang kuasa pentadbir.</p>
  <div class="aud-top">
@@ -409,7 +485,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);ma
 </div></section>
 
 <style>
-.profil{background:var(--soft)}
+.profil{background:var(--bg)}
 .pf{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:start}
 .who{display:flex;gap:16px;align-items:center;margin:16px 0}.who b{font:800 24px 'Baloo 2',sans-serif;display:block}.who small{color:var(--muted)}
 .hist{display:flex;flex-wrap:wrap;gap:6px}.hist .chip,.who .chip{white-space:normal}
@@ -444,7 +520,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);ma
 .log time{color:var(--muted);font-size:13px;grid-column:2}.log p{margin:0;grid-column:2}
 #csvBox{display:none;margin-top:12px;min-height:140px;font-size:13px}
 </style>
-<section class="band" id="rekod"><div class="wrap">
+<section class="band" id="rekod" style="background:var(--soft)"><div class="wrap">
  <h2>Rekod keputusan</h2>
  <p class="lead">Jejak audit setiap agihan, giliran dan peranan yang dilepaskan, untuk dibentangkan dalam mesyuarat atau laporan pengurusan.</p>
  <div class="rtools">
@@ -517,6 +593,8 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);ma
   <li>Kementerian Pengajian Tinggi. (2006). <i>Modul pembangunan kemahiran insaniah (soft skills) untuk institusi pengajian tinggi Malaysia</i>. Penerbit Universiti Putra Malaysia.</li>
   <li>Malaysiakini. (2019, Januari 14). <i>Inisiatif KPM ringankan beban guru: Penyelarasan penubuhan jawatankuasa di peringkat sekolah</i>. <a href="https://www.malaysiakini.com/news/460154">malaysiakini.com/news/460154</a></li>
   <li>Mohamed, M., Rashid, R. A., &amp; Alqaryouti, M. H. (2022). Conceptualizing the complexity of reflective practice in education. <i>Frontiers in Psychology, 13</i>, 1008234. <a href="https://doi.org/10.3389/fpsyg.2022.1008234">https://doi.org/10.3389/fpsyg.2022.1008234</a></li>
+  <li>Pekeliling Kemajuan Pentadbiran Awam Bilangan 2 Tahun 1991. <i>Panduan pengurusan mesyuarat dan urusan jawatankuasa-jawatankuasa kerajaan</i>. Jabatan Perdana Menteri.</li>
+  <li>Pekeliling Transformasi Pentadbiran Awam Bilangan 2 Tahun 2018. <i>MyMesyuarat: Ekosistem pengurusan mesyuarat era digital</i>. Jabatan Perdana Menteri. <a href="https://jpkn.sabah.gov.my/wp-content/uploads/2025/07/19.Klik-Sini.pdf">jpkn.sabah.gov.my</a></li>
   <li>Pusat Latihan Mengajar dan Industri (PuLaMI). (2024). <i>Garis panduan Perantis Guru KPR3072</i>. Universiti Pendidikan Sultan Idris. <a href="https://pulami.upsi.edu.my/?p=162">pulami.upsi.edu.my</a></li>
   <li>Sinar Harian. (2023). <i>KPM mansuh pertandingan, sambutan tidak beri impak</i>. <a href="https://www.sinarharian.com.my/ampArticle/245764">sinarharian.com.my/ampArticle/245764</a></li>
   <li>Trnka, D., &amp; Thuerer, Y. (2019). <i>One-in, x-out: Regulatory offsetting in selected OECD countries</i> (OECD Regulatory Policy Working Papers No. 11). OECD Publishing. <a href="https://doi.org/10.1787/67d71764-en">https://doi.org/10.1787/67d71764-en</a></li>
@@ -569,13 +647,29 @@ const ROLES=[
  {n:'Tempat & dekorasi',k:['KB','PKPM','KU']},
  {n:'Pengacara & persembahan',k:['KOM','KP','KB']},
  {n:'Kewangan',k:['EMP','PKPM','KU']},
- {n:'Setiausaha program',k:['KP','KOM','PBPM']}
+ {n:'Setiausaha program',k:['KP','KOM','PBPM']},
+ {n:'Pendaftaran & keputusan',k:['PBPM','EMP','KB']},
+ {n:'Hakim & pengadil',k:['EMP','PKPM','KOM']},
+ {n:'Keselamatan & kesihatan',k:['PKPM','KB','EMP']},
+ {n:'Disiplin & kawalan murid',k:['KP','EMP','KOM']},
+ {n:'Pengangkutan & logistik',k:['PKPM','KB','KU']}
 ];
+const BASE9=ROLES.slice(0,9).map(r=>r.n);
+const TPL={
+ majlis:{n:'Majlis rasmi (persaraan, anugerah)',r:['Setiausaha program','Protokol & tetamu','Pengacara & persembahan','Teknikal & siaraya','Jamuan','Tempat & dekorasi','Hadiah & cenderamata','Dokumentasi & laporan','Kewangan']},
+ sukan:{n:'Kejohanan sukan',r:['Setiausaha program','Pendaftaran & keputusan','Hakim & pengadil','Keselamatan & kesihatan','Disiplin & kawalan murid','Teknikal & siaraya','Tempat & dekorasi','Hadiah & cenderamata','Kewangan','Dokumentasi & laporan']},
+ sambutan:{n:'Sambutan dan perayaan (Hari Guru, Hari Kantin)',r:['Setiausaha program','Pengacara & persembahan','Teknikal & siaraya','Jamuan','Tempat & dekorasi','Hadiah & cenderamata','Kewangan','Dokumentasi & laporan']},
+ lawatan:{n:'Lawatan atau aktiviti luar',r:['Setiausaha program','Pengangkutan & logistik','Keselamatan & kesihatan','Disiplin & kawalan murid','Kewangan','Dokumentasi & laporan']},
+ minimum:{n:'Minimum (setiausaha dan dokumentasi sahaja)',r:['Setiausaha program','Dokumentasi & laporan']}
+};
 const CATS=[{k:'B2',n:'Tugasan bukan pengajaran'},{k:'B3',n:'Arahan tugasan ad-hoc'},{k:'B5',n:'Tugasan bertindih / kurang penyelarasan'},{k:'L',n:'Lain-lain'}];
 const EFF=['Perancangan strategi PdP (RPH)','Penyediaan BBM','Pelaksanaan PBD','Refleksi selepas PdP'];
 const CRIT=['Keperluan','Kebolehlaksanaan','Impak'];
 const catName=k=>(CATS.find(c=>c.k===k)||{n:k}).n;
-const roleK=n=>(ROLES.find(r=>r.n===n)||{k:[]}).k;
+const allRoles=()=>ROLES.concat((S&&S.roleLib)||[]);
+const roleK=n=>(allRoles().find(r=>r.n===n)||{k:[]}).k;
+const addDays=(s,n)=>{const[y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+const kb=n=>n>=1048576?num(n/1048576)+' MB':Math.max(1,Math.round(n/1024))+' KB';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -587,7 +681,7 @@ const num=n=>(+n).toLocaleString('ms-MY',{maximumFractionDigits:1});
 function seed(){
  const T=(id,name,subj,h,c,bg)=>({id,name,subj,bg:!!bg,a:{h,c}});
  const teachers=[T('t1','Cikgu Aisyah','Bahasa Melayu','tudung','#2a4bd7'),T('t2','Cikgu Farid','Reka Bentuk & Teknologi','short','#2a4bd7'),T('t3','Cikgu Mei Ling','Sains','long','#e8553f'),T('t4','Cikgu Kumar','Matematik','short','#1b1f2a'),T('t5','Cikgu Hafiz','Pendidikan Jasmani','short','#e8553f'),T('t6','Cikgu Nurul','Pendidikan Islam','tudung','#1f7a7a'),T('t7','Cikgu Daniel','Bahasa Inggeris','short','#a86a00'),T('t8','Cikgu Siti','Sejarah','tudung','#a14a8c'),T('t9','Cikgu Amir','Bahasa Melayu · Latihan Mengajar','short','#1f7a7a',true)];
- const programs=[{id:'p0',name:'Hari Anugerah Cemerlang',date:'2026-11-05',st:'Selesai'},{id:'p1',name:'Majlis Persaraan Guru',date:'2027-01-22',st:'Aktif'},{id:'p3',name:'Kejohanan Sukan Tahunan',date:'2027-03-12',st:'Aktif'},{id:'p2',name:'Sambutan Hari Guru',date:'2027-05-16',st:'Aktif'}];
+ const programs=[{id:'p0',name:'Hari Anugerah Cemerlang',date:'2026-11-05',st:'Selesai',roles:['Teknikal & siaraya','Pengacara & persembahan','Kewangan','Protokol & tetamu']},{id:'p1',name:'Majlis Persaraan Guru',date:'2027-01-22',st:'Aktif',roles:TPL.majlis.r.slice()},{id:'p3',name:'Kejohanan Sukan Tahunan',date:'2027-03-12',st:'Aktif',roles:TPL.sukan.r.filter(r=>r!=='Hadiah & cenderamata')},{id:'p2',name:'Sambutan Hari Guru',date:'2027-05-16',st:'Aktif',roles:['Setiausaha program','Protokol & tetamu','Pengacara & persembahan','Teknikal & siaraya','Jamuan','Hadiah & cenderamata','Tempat & dekorasi','Dokumentasi & laporan']}];
  const A=(pid,role,tid,st)=>({id:uid(),pid,role,tid,st:st||'Aktif'});
  const assign=[A('p0','Teknikal & siaraya','t2','Selesai'),A('p0','Pengacara & persembahan','t1','Selesai'),A('p0','Kewangan','t4','Selesai'),A('p0','Protokol & tetamu','t6','Selesai'),
   A('p1','Teknikal & siaraya','t2'),A('p1','Pengacara & persembahan','t1'),A('p1','Dokumentasi & laporan','t3'),A('p1','Jamuan','t6'),A('p1','Kewangan','t4'),
@@ -598,7 +692,9 @@ function seed(){
   R('t2','2026-11-30','Teknikal & siaraya','B2',3,EFF[1]),R('t3','2026-11-30','Laporan program dalam dua format','B5',2.5,EFF[3],'Laporan sama dihantar melalui borang bercetak dan borang dalam talian'),
   R('t4','2026-12-07','Penyata kewangan program','B3',2,EFF[0],'Diminta pada hari yang sama'),R('t9','2026-12-07','Pengacara & persembahan','B2',3,EFF[3],'Raptai bertembung dengan masa menulis refleksi Latihan Mengajar'),
   R('t7','2026-12-07','Laporan program dalam dua format','B5',1.5,EFF[2])];
- return{lim:3,limBG:1,teachers,programs,assign,refl,audits:[{t:'15 Jun 2026, 03:00 PTG',y:2026}],logs:[
+ const minit=[{id:'m1',pid:'p1',bil:'Bil. 1/2026',d:'2026-12-03',st:'Disahkan',e:'2026-12-08',dec:'AJK Majlis Persaraan Guru dilantik. Cikgu Farid memegang Teknikal & siaraya buat kali terakhir; peranan ini digilirkan pada program seterusnya.',file:null},
+  {id:'m2',pid:'p3',bil:'Bil. 1/2026',d:'2026-12-04',st:'Draf',e:'',dec:'Peranan Hadiah & cenderamata ditangguhkan kerana gagal kriteria impak. Peranan Hakim & pengadil belum diisi.',file:null}];
+ return{lim:3,limBG:1,roleLib:[],minit,teachers,programs,assign,refl,audits:[{t:'15 Jun 2026, 03:00 PTG',y:2026}],logs:[
   {t:'7 Dis 2026, 04:20 PTG',type:'Refleksi',msg:'Cikgu Amir (bakal guru) merekod 3 jam terganggu oleh Pengacara & persembahan (Refleksi selepas PdP).'},
   {t:'4 Dis 2026, 10:05 PG',type:'Saringan',msg:'Hadiah & cenderamata (Kejohanan Sukan Tahunan) ditangguhkan: gagal kriteria Impak.'},
   {t:'3 Dis 2026, 09:12 PG',type:'Agihan',msg:'Cikgu Farid dilantik ke Teknikal & siaraya (Kejohanan Sukan Tahunan). Amaran: peranan yang sama dipegang dalam tiga program.'},
@@ -609,7 +705,9 @@ const KEY='oioo-v3';
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S){try{const o=JSON.parse(localStorage.getItem('oioo-v2'));if(o&&Array.isArray(o.teachers)){S=o;S.assign.forEach(a=>{if(a.st==='Dihentikan')a.st='Dimansuhkan'})}}catch(e){}}
 if(!S||!Array.isArray(S.teachers))S=seed();
-if(!Array.isArray(S.refl))S.refl=[];if(!Array.isArray(S.audits))S.audits=[];if(!S.limBG)S.limBG=1;
+if(!Array.isArray(S.refl))S.refl=[];if(!Array.isArray(S.roleLib))S.roleLib=[];if(!Array.isArray(S.minit))S.minit=[];
+S.programs.forEach(p=>{if(!Array.isArray(p.roles)){const used=S.assign.filter(a=>a.pid===p.id).map(a=>a.role);p.roles=[...new Set(BASE9.concat(used))]}});
+if(!Array.isArray(S.audits))S.audits=[];if(!S.limBG)S.limBG=1;
 const hist=[];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function commit(fn,type,msg){hist.push(JSON.stringify(S));if(hist.length>40)hist.shift();fn();S.logs.unshift({t:stamp(),type,msg});save();render()}
@@ -645,34 +743,38 @@ function renderDash(){
 }
 
 function fillSelects(){
- const keep=[$('fProg').value,$('fRole').value,$('fTeach').value,$('pT').value,$('rT').value];
+ const keep=[$('fProg').value,$('fRole').value,$('fTeach').value,$('pT').value,$('rT').value,$('uP').value,$('mP').value,$('mFilter').value];
  const ap=S.programs.filter(p=>p.st==='Aktif');
  $('fProg').innerHTML=ap.length?ap.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${esc(fdate(p.date))}</option>`).join(''):'<option value="">Tiada program aktif</option>';
- $('fRole').innerHTML=ROLES.map(r=>`<option>${esc(r.n)}</option>`).join('');
+ const pOpts=S.programs.slice().sort((a,b)=>(a.st===b.st?0:a.st==='Aktif'?-1:1)||String(a.date).localeCompare(String(b.date))).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.st==='Aktif'?'':' (selesai)'}</option>`).join('');
+ $('uP').innerHTML=ap.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')||'<option value="">Tiada program aktif</option>';
+ $('mP').innerHTML=pOpts||'<option value="">Tiada program</option>';
+ $('mFilter').innerHTML='<option value="">Semua program</option>'+pOpts;
  $('fTeach').innerHTML=S.teachers.map(t=>{const l=load(t.id),m=limOf(t.id);return `<option value="${esc(t.id)}">${esc(t.name)}${t.bg?' (bakal guru)':''} — ${l}/${m} peranan aktif${l>=m?' (penuh)':''}</option>`}).join('');
  const opts=S.teachers.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}${t.bg?' (bakal guru)':''}</option>`).join('');
  $('pT').innerHTML=opts;$('rT').innerHTML=opts;
- [['fProg',0],['fRole',1],['fTeach',2],['pT',3],['rT',4]].forEach(([id,i])=>{if(keep[i]&&[...$(id).options].some(o=>o.value===keep[i]))$(id).value=keep[i]});
+ [['fProg',0],['fTeach',2],['pT',3],['rT',4],['uP',5],['mP',6],['mFilter',7]].forEach(([id,i])=>{if(keep[i]&&[...$(id).options].some(o=>o.value===keep[i]))$(id).value=keep[i]});
+ fillRoles(keep[1]);
 }
 
+function fillRoles(kv){const p=P($('fProg').value);const rs=p?p.roles:[];kv=kv||$('fRole').value;
+ $('fRole').innerHTML=rs.length?rs.map(r=>`<option>${esc(r)}</option>`).join(''):'<option value="">Tiada peranan — tambah di Urus AJK</option>';
+ if(rs.includes(kv))$('fRole').value=kv}
 let serahTarget=null;
 const crit=()=>[$('k1').checked,$('k2').checked,$('k3').checked];
 function updateForm(){
  const pid=$('fProg').value,role=$('fRole').value,tid=$('fTeach').value,t=T(tid),p=P(pid);
  const notes=[];serahTarget=null;
  const cur=S.assign.find(a=>a.pid===pid&&a.role===role&&live(a));
- const isNew=!!p&&!cur,passed=crit().every(Boolean);
- $('scr').hidden=!isNew;$('scrFail').hidden=!isNew||passed;
  if(cur&&cur.tid!==tid)notes.push(['info',`Peranan ini kini dipegang oleh <b>${esc(T(cur.tid).name)}</b>. Rekod ini akan menggilirkannya kepada guru yang dipilih.`]);
  if(cur&&cur.tid===tid)notes.push(['bad',`${esc(t.name)} sudah memegang peranan ini dalam program tersebut.`]);
  const r=t?held(tid,role)-(cur&&cur.tid===tid?1:0):0;
  if(t&&r>0)notes.push(['warn',`${esc(t.name)} pernah memegang <b>${esc(role)}</b> sebanyak ${r} kali. Pertimbangkan giliran supaya kemahiran lain turut diasah.`]);
  if(t&&t.bg)notes.push(['info',`${esc(t.name)} ialah bakal guru. Pastikan peranan ini tidak mengganggu penyediaan RPH, pelaksanaan PdP dan penulisan refleksi.`]);
  $('notes').innerHTML=notes.map(n=>`<div class="note ${n[0]}">${n[1]}</div>`).join('');
- const need=t&&load(tid)>=limOf(tid)&&!(cur&&cur.tid===tid)&&(!isNew||passed);
+ const need=t&&role&&load(tid)>=limOf(tid)&&!(cur&&cur.tid===tid);
  $('rel').hidden=!need;
- $('go').textContent=isNew&&!passed?'Rekod keputusan saringan':'Rekod agihan';
- if(need){
+  if(need){
   const mine=active(tid);
   $('relText').textContent=`${t.name} sudah memegang ${mine.length} peranan aktif (had ${limOf(tid)}${t.bg?' untuk bakal guru':''}). Pilih satu peranan untuk dilepaskan sebelum peranan baharu diterima.`;
   const kv=$('relA').value;
@@ -683,23 +785,56 @@ function updateForm(){
    $('serahTo').textContent=c?`Diserahkan kepada ${c.t.name} (beban ${c.l}${c.rep?'':', belum pernah pegang peranan ini'}).`:'Tiada guru di bawah had yang boleh menerima. Pilih Gabungkan atau Mansuhkan.'}
  }
  const excl=cur?[cur.tid]:[];
- $('sugFor').textContent=p?`${role} · ${p.name}`:'Tiada program aktif.';
- $('sug').innerHTML=p?cands(role,excl).slice(0,3).map((c,i)=>{const why=[`<span class="chip ${level(c.t.id)}">Beban ${c.l}/${limOf(c.t.id)}</span>`,c.rep?`<span class="chip full">Pernah ${c.rep}×</span>`:'<span class="chip ok">Peranan baharu</span>'].concat(c.t.bg?['<span class="chip done">Bakal guru</span>']:[]).concat(c.gain.map(g=>`<span class="chip done">+ ${esc(KI[g])}</span>`)).join('');
+ $('sugFor').textContent=p?(role?`${role} · ${p.name}`:`${p.name} belum ada peranan AJK.`):'Tiada program aktif.';
+ $('sug').innerHTML=p&&role?cands(role,excl).slice(0,3).map((c,i)=>{const why=[`<span class="chip ${level(c.t.id)}">Beban ${c.l}/${limOf(c.t.id)}</span>`,c.rep?`<span class="chip full">Pernah ${c.rep}×</span>`:'<span class="chip ok">Peranan baharu</span>'].concat(c.t.bg?['<span class="chip done">Bakal guru</span>']:[]).concat(c.gain.map(g=>`<span class="chip done">+ ${esc(KI[g])}</span>`)).join('');
   return `<div class="cand">${av(c.t,44)}<div><b><span class="rank">${i+1}.</span> ${esc(c.t.name)}</b><small>${esc(c.t.subj)}</small><div class="why">${why}</div></div><button type="button" class="ghost" data-pick="${esc(c.t.id)}">Pilih</button></div>`}).join(''):'';
 }
 
 function renderProgs(){
  const order=S.programs.slice().sort((a,b)=>(a.st===b.st?0:a.st==='Aktif'?-1:1)||String(a.date).localeCompare(String(b.date)));
  $('progs').innerHTML=order.map(p=>{const on=p.st==='Aktif';const rows=S.assign.filter(a=>a.pid===p.id&&(on?a.st==='Aktif':a.st==='Selesai'));
-  const filled=rows.map(a=>a.role);const open=on?ROLES.filter(r=>!filled.includes(r.n)):[];
+  const filled=rows.map(a=>a.role);const open=on?(p.roles||[]).filter(r=>!filled.includes(r)):[];const nm=S.minit.filter(m=>m.pid===p.id).length;
   return `<article class="prog ${on?'':'selesai'}"><div class="phead"><div><h3>${esc(p.name)}</h3><small>${esc(fdate(p.date))}</small></div><span class="chip ${on?'ok':'done'}">${on?'Aktif':'Selesai'}</span></div>
   <div>${rows.map(a=>{const t=T(a.tid)||{name:'Guru dipadam',subj:''};return `<div class="asg">${av(t,34)}<div><b>${esc(a.role)}</b><small>${esc(t.name)}${t.bg?' · bakal guru':''}</small></div>${on?`<button type="button" class="ghost" data-rot="${esc(p.id)}|${esc(a.role)}">Putar</button>`:''}</div>`}).join('')||'<p style="color:var(--muted);margin:0">Belum ada AJK.</p>'}</div>
-  ${open.length?`<div><small style="color:var(--muted);display:block;margin-bottom:6px">${open.length} peranan belum diisi · perlu saringan sebelum diwujudkan</small><div class="empty">${open.map(r=>`<button type="button" data-rot="${esc(p.id)}|${esc(r.n)}">${esc(r.n)}</button>`).join('')}</div></div>`:''}
+  ${open.length?`<div><small style="color:var(--muted);display:block;margin-bottom:6px">${open.length} peranan belum diisi · tekan untuk agih</small><div class="empty">${open.map(r=>`<button type="button" data-rot="${esc(p.id)}|${esc(r)}">${esc(r)}</button>`).join('')}</div></div>`:''}
+  <div class="plinks">${on?`<button type="button" class="ghost" data-urus="${esc(p.id)}">Urus AJK (${(p.roles||[]).length})</button>`:''}<button type="button" class="ghost" data-minit="${esc(p.id)}">Minit mesyuarat (${nm})</button></div>
   ${on?`<button type="button" class="warn" data-end="${esc(p.id)}">Tamatkan program</button>`:''}</article>`}).join('');
 }
 
+function renderUrus(){
+ const p=P($('uP').value);
+ if(!p){$('uList').innerHTML='<p style="color:var(--muted);margin:0">Tiada program aktif.</p>';$('uSrc').innerHTML='';return}
+ $('uList').innerHTML=p.roles.length?p.roles.map(r=>{const a=S.assign.find(x=>x.pid===p.id&&x.role===r&&live(x));const t=a&&T(a.tid);
+  return `<div class="urole"><div><b>${esc(r)}</b><small>${t?'Dipegang oleh '+esc(t.name):'Belum diisi'} · ${roleK(r).map(k=>esc(KI[k])).join(', ')}</small></div><button type="button" class="warn" data-ubuang="${esc(p.id)}|${esc(r)}">Buang</button></div>`}).join(''):'<p style="color:var(--muted);margin:0">Program ini belum ada peranan AJK.</p>';
+ const kv=$('uSrc').value,avail=allRoles().filter(r=>!p.roles.includes(r.n));
+ $('uSrc').innerHTML=avail.map(r=>`<option value="${esc(r.n)}">${esc(r.n)}</option>`).join('')+'<option value="__new">+ Peranan baharu (nama sendiri)</option>';
+ if([...$('uSrc').options].some(o=>o.value===kv))$('uSrc').value=kv;
+ updUrus();
+}
+function updUrus(){const isNew=$('uSrc').value==='__new',ok=crit().every(Boolean);$('uNew').hidden=!isNew;$('scrFail').hidden=ok;$('uGo').textContent=ok?'Tambah ke program':'Rekod keputusan saringan'}
+
+const IDB={db:null,
+ open(){if(this.db)return Promise.resolve(this.db);return new Promise(res=>{try{const r=indexedDB.open('oioo-minit',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>{this.db=r.result;res(this.db)};r.onerror=()=>res(null)}catch(e){res(null)}})},
+ async run(mode,fn){const db=await this.open();if(!db)throw new Error('idb');return new Promise((res,rej)=>{const tx=db.transaction('f',mode),q=fn(tx.objectStore('f'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)})},
+ put(k,v){return this.run('readwrite',s=>s.put(v,k))},get(k){return this.run('readonly',s=>s.get(k))},
+ keys(){return this.run('readonly',s=>s.getAllKeys())},del(k){return this.run('readwrite',s=>s.delete(k))}};
+function edar(m){const due=addDays(m.d,7);
+ if(m.e)return m.e<=due?['ok','Diedar dalam tempoh 7 hari']:['over','Diedar lewat ('+fdate(m.e)+')'];
+ return today()>due?['over','Belum diedar · melebihi 7 hari']:['full','Edar sebelum '+fdate(due)]}
+function renderMinit(){
+ const pid=$('mP').value,n=S.minit.filter(m=>m.pid===pid).length;
+ $('mBil').placeholder=`Bil. ${n+1}/${new Date().getFullYear()}`;
+ const f=$('mFilter').value;
+ const ls=S.minit.filter(m=>!f||m.pid===f).sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+ $('mList').innerHTML=ls.length?ls.map(m=>{const p=P(m.pid)||{name:'Program dipadam'},e=edar(m);
+  return `<div class="mitem"><div class="mtop"><div><b>${esc(p.name)} · ${esc(m.bil)}</b><small>Mesyuarat ${esc(fdate(m.d))}</small></div><div class="chips"><span class="chip ${m.st==='Disahkan'?'ok':'done'}">${m.st==='Disahkan'?'Diluluskan pengerusi':'Draf'}</span><span class="chip ${e[0]}">${esc(e[1])}</span></div></div>
+  ${m.dec?`<p>${esc(m.dec)}</p>`:''}
+  <div class="mfile">${m.file?`Fail: ${esc(m.file.name)} (${kb(m.file.size)})`:'Tiada fail dimuat naik.'}</div>
+  <div class="mbtns">${m.file?`<button type="button" class="ghost" data-mopen="${esc(m.id)}">Buka</button><button type="button" class="ghost" data-mdl="${esc(m.id)}">Muat turun</button>`:`<button type="button" class="ghost" data-matt="${esc(m.id)}">Muat naik fail</button>`}${m.st!=='Disahkan'?`<button type="button" class="ghost" data-msah="${esc(m.id)}">Tanda diluluskan</button>`:''}${m.st==='Disahkan'&&!m.e?`<button type="button" class="ghost" data-medar="${esc(m.id)}">Tanda diedarkan hari ini</button>`:''}<button type="button" class="warn" data-mdel="${esc(m.id)}">Padam</button></div></div>`}).join(''):'<p style="color:var(--muted);margin:0">Belum ada minit untuk program ini.</p>';
+}
+
 function renderRefl(){
- const tasks=[...new Set(ROLES.map(r=>r.n).concat(S.refl.map(r=>r.task)))];
+ const tasks=[...new Set(allRoles().map(r=>r.n).concat(S.refl.map(r=>r.task)))];
  $('rTaskList').innerHTML=tasks.map(x=>`<option value="${esc(x)}">`).join('');
  const ls=S.refl.slice().sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,12);
  $('rList').innerHTML=ls.length?ls.map(r=>{const t=T(r.tid)||{name:'Guru dipadam'};return `<div class="ritem">${av(t,34)}<div><b>${esc(r.task)}</b><small>${esc(t.name)}${t.bg?' (bakal guru)':''} · ${esc(fdate(r.d))} · ${esc(catName(r.cat))}</small><small>Terjejas: ${esc(r.eff)}${r.note?' · '+esc(r.note):''}</small></div><span class="hrs">${num(r.h)} j</span></div>`}).join(''):'<p style="color:var(--muted);margin:0">Belum ada refleksi direkodkan.</p>';
@@ -724,6 +859,8 @@ function renderAudit(){
  hot.forEach(g=>{const dom=Object.entries(g.cats).sort((a,b)=>b[1]-a[1])[0][0];const who=[...g.who].map(id=>(T(id)||{name:'?'}).name).join(', ');
   out.push(['warn',`<b>${esc(g.task)}</b> dilaporkan ${g.n} kali (${num(g.h)} jam) oleh ${esc(who)}. ${ACT[dom]||ACT.L}`])});
  if(overT.length)out.push(['bad',`${overT.map(t=>`<b>${esc(t.name)}</b>`).join(', ')} melebihi had beban. Laksanakan satu masuk, satu keluar pada agihan seterusnya.`]);
+ S.minit.filter(m=>edar(m)[0]==='over'&&!m.e).forEach(m=>out.push(['bad',`Minit ${esc(m.bil)} bagi <b>${esc((P(m.pid)||{}).name||'')}</b> belum diedarkan walaupun melebihi tujuh hari selepas mesyuarat.`]));
+ S.programs.filter(p=>p.st==='Aktif'&&!S.minit.some(m=>m.pid===p.id)).forEach(p=>out.push(['info',`<b>${esc(p.name)}</b> belum ada minit mesyuarat AJK direkodkan. Keputusan menambah atau membuang peranan perlu ada bukti bertulis.`]));
  reps.forEach(x=>out.push(['info',`<b>${esc(x.t.name)}</b> memegang ${esc(x.role)} dalam ${x.n} program aktif. Gilirkan sekurang-kurangnya satu untuk membuka peluang kepada guru lain.`]));
  $('audSug').innerHTML=out.length?out.map(n=>`<div class="note ${n[0]}">${n[1]}</div>`).join(''):'<div class="note info">Tiada isu ketara. Teruskan pemantauan melalui refleksi mingguan.</div>';
 }
@@ -737,44 +874,93 @@ function renderProfil(){
  const kc=kiCount(t.id),mx=Math.max(3,...Object.values(kc));
  $('ki').innerHTML=Object.keys(KI).map(k=>`<div class="kirow ${kc[k]?'':'zero'}"><span>${KI[k]}</span><div class="track"><div class="fill" style="width:${kc[k]/mx*100}%"></div></div><b>${kc[k]}</b></div>`).join('');
  const gaps=Object.keys(KI).filter(k=>!kc[k]);
- const best=ROLES.map(r=>({r,g:r.k.filter(k=>gaps.includes(k)).length})).filter(x=>x.g).sort((a,b)=>b.g-a.g).slice(0,3);
+ const best=allRoles().map(r=>({r,g:r.k.filter(k=>gaps.includes(k)).length})).filter(x=>x.g).sort((a,b)=>b.g-a.g).slice(0,3);
  $('next').innerHTML=gaps.length?`<div class="note warn"><b>Belum diteroka:</b> ${gaps.map(g=>KI[g]).join(', ')}.<br>Peranan dicadangkan untuk giliran seterusnya: ${best.map(x=>`<b>${esc(x.r.n)}</b>`).join(', ')}.</div>`:'<div class="note info">Semua tujuh elemen pernah diasah melalui peranan AJK. Agihkan peranan kepimpinan kepada guru ini untuk membimbing rakan.</div>';
 }
 
 function renderLogs(){
  const q=$('q').value.trim().toLowerCase();
  const ls=S.logs.filter(l=>!q||(l.msg+' '+l.type).toLowerCase().includes(q));
- const cls={Agihan:'ok',Giliran:'full',Program:'done',Tetapan:'done',Guru:'done',Lepas:'over',Saringan:'over',Audit:'ok',Refleksi:'done'};
+ const cls={'Tambah AJK':'ok','Buang AJK':'over',Minit:'done',Agihan:'ok',Giliran:'full',Program:'done',Tetapan:'done',Guru:'done',Lepas:'over',Saringan:'over',Audit:'ok',Refleksi:'done'};
  $('logs').innerHTML=ls.length?ls.map(l=>`<div class="log"><span class="chip ${cls[l.type]||'done'}" style="align-self:start">${esc(l.type)}</span><p>${esc(l.msg)}</p><time>${esc(l.t)}</time></div>`).join(''):'<p style="color:var(--muted)">Tiada rekod yang sepadan.</p>';
  $('undo').disabled=!hist.length;$('undo').style.opacity=hist.length?1:.5;
 }
 
-function render(){renderDash();fillSelects();updateForm();renderProgs();renderRefl();renderAudit();renderProfil();renderLogs()}
+function render(){renderDash();fillSelects();updateForm();renderProgs();renderUrus();renderMinit();renderRefl();renderAudit();renderProfil();renderLogs()}
 
 function msg(text,kind,id){const m=$(id||'msg');m.className='note '+(kind||'info');m.textContent=text;m.style.display='block'}
 const clearCrit=()=>{['k1','k2','k3'].forEach(k=>$(k).checked=false)};
 
 $('rCat').innerHTML=CATS.map(c=>`<option value="${c.k}">${esc(c.n)}</option>`).join('');
 $('rEff').innerHTML=EFF.map(e=>`<option>${esc(e)}</option>`).join('');
-$('rD').value=today();
+$('rD').value=today();$('mD').value=today();
+$('uKI').innerHTML=Object.entries(KI).map(([k,v])=>`<label><input type="checkbox" value="${k}">${esc(v)}</label>`).join('');
+$('nTpl').innerHTML=Object.entries(TPL).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('')+'<option value="">Kosong (tambah sendiri)</option>';
+
+$('uAdd').addEventListener('submit',e=>{
+ e.preventDefault();const p=P($('uP').value);if(!p){msg('Tiada program aktif.','bad','uMsg');return}
+ let name=$('uSrc').value,ks=null;
+ if(name==='__new'){name=$('uName').value.trim().replace(/\s+/g,' ');ks=[...$('uKI').querySelectorAll('input:checked')].map(i=>i.value);
+  if(!name){msg('Masukkan nama peranan baharu.','bad','uMsg');$('uName').focus();return}
+  const ex=allRoles().find(r=>r.n.toLowerCase()===name.toLowerCase());
+  if(ex){name=ex.n;ks=null}else if(ks.length<1||ks.length>3){msg('Pilih satu hingga tiga elemen kemahiran insaniah.','bad','uMsg');return}}
+ if(!name){msg('Pilih peranan.','bad','uMsg');return}
+ if(p.roles.includes(name)){msg(`${name} sudah ada dalam ${p.name}.`,'bad','uMsg');return}
+ const cr=crit();
+ if(!cr.every(Boolean)){const fail=CRIT.filter((c,i)=>!cr[i]),dec=$('scrAct').value;
+  const m=`${name} (${p.name}) ${dec.toLowerCase()}: gagal kriteria ${fail.join(', ')}.`;
+  commit(()=>{},'Saringan',m);clearCrit();updUrus();msg(m,'warn','uMsg');return}
+ commit(()=>{if(ks)S.roleLib.push({n:name,k:ks});p.roles.push(name)},'Tambah AJK',`${name} ditambah ke ${p.name} selepas lulus saringan keperluan, kebolehlaksanaan dan impak.`);
+ clearCrit();$('uName').value='';$('uKI').querySelectorAll('input').forEach(i=>i.checked=false);updUrus();
+ msg(`${name} ditambah. Tekan nama peranan itu di kad program untuk mengagihkannya.`,'info','uMsg');
+});
+$('uSrc').addEventListener('change',()=>{updUrus();$('uMsg').style.display='none'});
+$('uP').addEventListener('change',()=>{clearCrit();renderUrus();$('uMsg').style.display='none'});
+$('uKI').addEventListener('change',e=>{const c=$('uKI').querySelectorAll('input:checked');if(c.length>3)e.target.checked=false});
+
+let pickedFile=null,attachTo=null;
+function pick(f){if(!f)return;if(f.size>10*1048576){msg('Fail melebihi 10 MB. Mampatkan atau pecahkan fail dahulu.','bad','mMsg');return false}return true}
+$('mF').addEventListener('change',()=>{const f=$('mF').files[0];$('mF').value='';if(!f||!pick(f))return;
+ if(attachTo){const id=attachTo;attachTo=null;saveFile(id,f);return}
+ pickedFile=f;$('mFName').textContent=`${f.name} (${kb(f.size)})`});
+const drop=$('mDrop');
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('on')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f&&pick(f)){pickedFile=f;$('mFName').textContent=`${f.name} (${kb(f.size)})`}});
+async function saveFile(id,f){try{await IDB.put(id,f);const m=S.minit.find(x=>x.id===id);commit(()=>{m.file={name:f.name,size:f.size,type:f.type}},'Minit',`Fail ${f.name} dimuat naik bagi minit ${m.bil} (${(P(m.pid)||{}).name||''}).`);msg('Fail minit disimpan dalam pelayar ini.','info','mMsg')}
+ catch(err){msg('Pelayar ini tidak membenarkan fail disimpan. Cuba pelayar lain atau mod biasa (bukan inkognito).','bad','mMsg')}}
+$('mForm').addEventListener('submit',async e=>{
+ e.preventDefault();const p=P($('mP').value);if(!p){msg('Pilih program.','bad','mMsg');return}
+ const d=$('mD').value;if(!d){msg('Masukkan tarikh mesyuarat.','bad','mMsg');return}
+ const st=$('mSt').value,ed=$('mE').value;
+ if(ed&&ed<d){msg('Tarikh edaran tidak boleh sebelum tarikh mesyuarat.','bad','mMsg');return}
+ if(ed&&st!=='Disahkan'){msg('Minit perlu diluluskan pengerusi sebelum diedarkan.','bad','mMsg');return}
+ const id='m'+uid(),bil=$('mBil').value.trim()||$('mBil').placeholder,f=pickedFile;
+ if(f){try{await IDB.put(id,f)}catch(err){msg('Pelayar ini tidak membenarkan fail disimpan. Maklumat minit masih boleh direkod tanpa fail.','bad','mMsg');return}}
+ commit(()=>S.minit.push({id,pid:p.id,bil,d,st,e:ed,dec:$('mDec').value.trim(),file:f?{name:f.name,size:f.size,type:f.type}:null}),'Minit',`Minit ${bil} bagi ${p.name} (${fdate(d)}) direkodkan${f?' bersama fail '+f.name:''}.`);
+ pickedFile=null;$('mFName').textContent='Pilih atau seret fail ke sini';$('mBil').value='';$('mDec').value='';$('mE').value='';$('mSt').value='Draf';
+ msg(edar(S.minit[S.minit.length-1])[0]==='over'?'Minit disimpan. Perhatian: minit ini melebihi tempoh edaran tujuh hari.':'Minit disimpan.','info','mMsg');
+});
+$('mP').addEventListener('change',renderMinit);$('mFilter').addEventListener('change',renderMinit);
+async function openFile(id,dl){try{const f=await IDB.get(id);if(!f){msg('Fail tiada dalam pelayar ini. Fail hanya tersimpan pada peranti yang memuat naiknya.','bad','mMsg');return}
+ const m=S.minit.find(x=>x.id===id),url=URL.createObjectURL(f),a=document.createElement('a');a.href=url;
+ if(dl)a.download=(m&&m.file&&m.file.name)||'minit';else{a.target='_blank';a.rel='noopener'}
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+ catch(err){msg('Fail tidak dapat dibuka dalam pelayar ini.','bad','mMsg')}}
+IDB.keys().then(ks=>{const keep=new Set(S.minit.map(m=>m.id));(ks||[]).forEach(k=>{if(!keep.has(k))IDB.del(k)})}).catch(()=>{});
 
 $('form').addEventListener('submit',e=>{
  e.preventDefault();
  const pid=$('fProg').value,role=$('fRole').value,tid=$('fTeach').value,t=T(tid),p=P(pid),note=$('fNote').value.trim();
  if(!p){msg('Tiada program aktif. Tambah program dahulu.','bad');return}
  const cur=S.assign.find(a=>a.pid===pid&&a.role===role&&live(a));
- const isNew=!cur,cr=crit();
- if(isNew&&!cr.every(Boolean)){
-  const fail=CRIT.filter((c,i)=>!cr[i]),dec=$('scrAct').value;
-  const m=`${role} (${p.name}) ${dec.toLowerCase()}: gagal kriteria ${fail.join(', ')}.${note?' Catatan: '+note:''}`;
-  commit(()=>{},'Saringan',m);clearCrit();updateForm();$('fNote').value='';msg(m,'warn');return}
+ if(!role){msg('Program ini belum ada peranan AJK. Tambah peranan melalui Urus AJK.','bad');return}
  if(!t){msg('Pilih guru.','bad');return}
  if(cur&&cur.tid===tid){msg(`${t.name} sudah memegang peranan ini.`,'bad');return}
  const need=load(tid)>=limOf(tid);let ra=null;const act=(document.querySelector('input[name=act]:checked')||{}).value;
  if(need){ra=S.assign.find(a=>a.id===$('relA').value);if(!ra){msg('Pilih peranan yang hendak dilepaskan.','bad');return}
   if(act==='Selaraskan'&&!serahTarget){msg('Tiada guru di bawah had untuk menerima peranan itu. Pilih Gabungkan atau Mansuhkan.','bad');return}}
  const parts=[`${t.name} dilantik ke ${role} (${p.name}).`];let type='Agihan';
- if(isNew)parts.push('Lulus saringan keperluan, kebolehlaksanaan dan impak.');
  commit(()=>{
   if(cur){cur.st='Digilirkan';parts.push(`Digilirkan daripada ${T(cur.tid).name}.`);type='Giliran'}
   if(ra){const rp=P(ra.pid).name;
@@ -784,7 +970,7 @@ $('form').addEventListener('submit',e=>{
   S.assign.push({id:uid(),pid,role,tid,st:'Aktif'});
   if(note)parts.push(`Catatan: ${note}`);
  },type,parts.join(' '));
- clearCrit();updateForm();$('fNote').value='';msg(parts.join(' '),'info');
+ updateForm();$('fNote').value='';msg(parts.join(' '),'info');
 });
 
 $('rForm').addEventListener('submit',e=>{
@@ -800,15 +986,29 @@ $('rForm').addEventListener('submit',e=>{
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.urus){$('uP').value=b.dataset.urus;clearCrit();renderUrus();$('uMsg').style.display='none';document.getElementById('urus').scrollIntoView();$('uSrc').focus({preventScroll:true})}
+ if(b.dataset.minit){$('mP').value=b.dataset.minit;$('mFilter').value=b.dataset.minit;renderMinit();document.getElementById('minit').scrollIntoView();$('mBil').focus({preventScroll:true})}
+ if(b.dataset.ubuang){const[pid,role]=b.dataset.ubuang.split('|'),p=P(pid),a=S.assign.find(x=>x.pid===pid&&x.role===role&&live(x));
+  if(a&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tekan lagi: mansuhkan';return}
+  commit(()=>{p.roles=p.roles.filter(r=>r!==role);if(a)a.st='Dimansuhkan'},'Buang AJK',`${role} dibuang daripada ${p.name}.`+(a?` Peranan ${T(a.tid).name} dimansuhkan dan bebannya berkurang satu.`:' Peranan ini belum diisi.'));
+  msg(`${role} dibuang daripada ${p.name}.`,'info','uMsg')}
+ if(b.dataset.mopen)openFile(b.dataset.mopen,false);
+ if(b.dataset.mdl)openFile(b.dataset.mdl,true);
+ if(b.dataset.matt){attachTo=b.dataset.matt;$('mF').click()}
+ if(b.dataset.msah){const m=S.minit.find(x=>x.id===b.dataset.msah);commit(()=>{m.st='Disahkan'},'Minit',`Minit ${m.bil} (${(P(m.pid)||{}).name||''}) diluluskan pengerusi.`)}
+ if(b.dataset.medar){const m=S.minit.find(x=>x.id===b.dataset.medar);commit(()=>{m.e=today()},'Minit',`Minit ${m.bil} (${(P(m.pid)||{}).name||''}) diedarkan kepada ahli AJK.`)}
+ if(b.dataset.mdel){const m=S.minit.find(x=>x.id===b.dataset.mdel);if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tekan lagi untuk padam';return}
+  commit(()=>{S.minit=S.minit.filter(x=>x.id!==m.id)},'Minit',`Minit ${m.bil} (${(P(m.pid)||{}).name||''}) dipadam.`)}
  if(b.dataset.pick){$('fTeach').value=b.dataset.pick;updateForm();$('msg').style.display='none';$('fTeach').focus()}
- if(b.dataset.rot){const[pid,role]=b.dataset.rot.split('|');$('fProg').value=pid;$('fRole').value=role;$('msg').style.display='none';clearCrit();
+ if(b.dataset.rot){const[pid,role]=b.dataset.rot.split('|');$('fProg').value=pid;fillRoles(role);$('msg').style.display='none';
   const cur=S.assign.find(a=>a.pid===pid&&a.role===role&&live(a));const c=cands(role,cur?[cur.tid]:[])[0];if(c)$('fTeach').value=c.t.id;
   updateForm();document.getElementById('agihan').scrollIntoView();$('fTeach').focus({preventScroll:true})}
  if(b.dataset.end){const p=P(b.dataset.end);if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tekan lagi untuk sahkan';return}
   commit(()=>{p.st='Selesai';S.assign.forEach(a=>{if(a.pid===p.id&&a.st==='Aktif')a.st='Selesai'})},'Program',`${p.name} ditamatkan. Peranan AJK program ini ditutup dan beban guru dikira semula.`)}
 });
-['fProg','fRole'].forEach(id=>$(id).addEventListener('change',()=>{clearCrit();$('msg').style.display='none';updateForm()}));
-['fTeach','relA','k1','k2','k3'].forEach(id=>$(id).addEventListener('change',()=>{$('msg').style.display='none';updateForm()}));
+$('fProg').addEventListener('change',()=>{fillRoles();$('msg').style.display='none';updateForm()});
+['k1','k2','k3'].forEach(id=>$(id).addEventListener('change',updUrus));
+['fRole','fTeach','relA'].forEach(id=>$(id).addEventListener('change',()=>{$('msg').style.display='none';updateForm()}));
 $('pT').addEventListener('change',renderProfil);
 $('q').addEventListener('input',renderLogs);
 $('lim').addEventListener('change',()=>{const v=Math.max(1,Math.min(8,parseInt($('lim').value,10)||S.lim));if(v===S.lim){$('lim').value=v;return}commit(()=>{S.lim=v},'Tetapan',`Had peranan aktif seorang guru ditukar kepada ${v}.`)});
@@ -817,7 +1017,8 @@ $('addT').addEventListener('submit',e=>{e.preventDefault();const n=$('nT').value
  const looks=['short','tudung','long'],cols=['#2a4bd7','#e8553f','#1f7a7a','#a86a00','#a14a8c'];const i=S.teachers.length;
  commit(()=>S.teachers.push({id:'t'+uid(),name:n,subj:s||(bg?'Latihan Mengajar':'Subjek belum dinyatakan'),bg,a:{h:looks[i%3],c:cols[i%5]}}),'Guru',`${n}${bg?' (bakal guru)':''} ditambah ke senarai guru.`);$('nT').value='';$('nS').value='';$('nBG').checked=false});
 $('addP').addEventListener('submit',e=>{e.preventDefault();const n=$('nP').value.trim();if(!n)return;
- commit(()=>S.programs.push({id:'p'+uid(),name:n,date:$('nD').value,st:'Aktif'}),'Program',`Program ${n} ditambah.`);$('nP').value='';$('nD').value=''});
+ const tk=$('nTpl').value,rs=tk?TPL[tk].r.slice():[];
+ commit(()=>S.programs.push({id:'p'+uid(),name:n,date:$('nD').value,st:'Aktif',roles:rs}),'Program',`Program ${n} ditambah dengan ${rs.length} peranan AJK permulaan${tk?' ('+TPL[tk].n+')':''}.`);$('nP').value='';$('nD').value=''});
 $('undo').addEventListener('click',()=>{if(!hist.length)return;S=JSON.parse(hist.pop());save();render();msg('Tindakan terakhir dibatalkan.','info')});
 $('reset').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tekan lagi untuk sahkan';setTimeout(()=>{b.dataset.sure='';b.textContent='Pulih data contoh'},4000);return}
  hist.push(JSON.stringify(S));S=seed();save();render();b.dataset.sure='';b.textContent='Pulih data contoh'});
